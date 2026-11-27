@@ -1,0 +1,7 @@
+# Boundary loss: trọng số tăng dần trong quá trình train (Kervadec et al.). M5 chốt lịch.
+loss:
+  name: combo
+  terms:
+    - {name: ce, weight: 1.0}
+    - {name: dice, weight: 1.0, classes: [1, 2]}
+    - {name: boundary, weight: 0.01, schedule: {type: linear, start: 0.01, end: 1.0}}

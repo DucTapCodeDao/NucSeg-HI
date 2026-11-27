@@ -1,0 +1,20 @@
+# Tự động yêu cầu review từ người phụ trách. THAY các placeholder bằng username GitHub thật
+# rồi BỎ dấu # ở đầu dòng. (Username không tồn tại sẽ khiến GitHub báo lỗi file này.)
+#
+# *                                   @M2_github
+# /src/nucseg/data/                   @M1_github
+# /src/nucseg/data/nuinsseg.py        @M3_github
+# /src/nucseg/data/augment.py         @M5_github
+# /src/nucseg/data/stain.py           @M5_github
+# /src/nucseg/models/fcn.py           @M1_github
+# /src/nucseg/models/unet.py          @M2_github
+# /src/nucseg/models/unetpp.py        @M3_github
+# /src/nucseg/models/attention_unet.py @M4_github
+# /src/nucseg/losses/                 @M5_github
+# /src/nucseg/metrics/                @M2_github
+# /src/nucseg/engine/                 @M2_github
+# /src/nucseg/postprocess/            @M4_github
+# /src/nucseg/viz/                    @M4_github
+# /configs/base.yaml                  @M1_github @M2_github @M3_github @M4_github @M5_github
+# /configs/loss/                      @M5_github
+# /data/splits/                       @M1_github

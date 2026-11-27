@@ -1,0 +1,5 @@
+loss:
+  name: combo
+  terms:
+    - {name: ce, weight: 1.0}
+    - {name: dice, weight: 1.0, classes: [1, 2]}

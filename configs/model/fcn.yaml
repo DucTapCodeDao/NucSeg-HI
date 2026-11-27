@@ -1,0 +1,8 @@
+# FCN-8s-style baseline (M1)
+model:
+  name: fcn
+  base_channels: 32
+  depth: 5
+  norm: batch
+  in_channels: 3
+  num_classes: 3

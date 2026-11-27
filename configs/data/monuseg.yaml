@@ -1,0 +1,3 @@
+# MoNuSeg 2018 — bộ chính. 24 train / 6 val (data/splits/monuseg_split.json), 14 test (KHÓA).
+data:
+  dataset: monuseg

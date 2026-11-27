@@ -1,0 +1,10 @@
+# Bước 2 — thí nghiệm kiến trúc với hàm mất mát tốt nhất (người chạy: M1)
+_base_:
+  - ../../base.yaml
+  - ../../data/monuseg.yaml
+  - ../../model/fcn.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s2_fcn_best
+  group: step2_arch

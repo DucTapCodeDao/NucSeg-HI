@@ -1,0 +1,10 @@
+# Bước 3 — pretrain trên NuInsSeg (M3). Kết quả báo cáo TÁCH RIÊNG (quy tắc dữ liệu ngoài).
+_base_:
+  - ../../base.yaml
+  - ../../data/nuinsseg.yaml
+  - ../../model/unet.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s3_pretrain_nuinsseg
+  group: step3_extension

@@ -1,0 +1,9 @@
+augment:
+  enabled: true
+  flip: true
+  rot90: true
+  scale: [0.9, 1.1]
+  blur_p: 0.2
+  noise_p: 0.2
+  hed_jitter: 0.03
+  hsv_jitter: [0.05, 0.1, 0.1]

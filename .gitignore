@@ -1,0 +1,77 @@
+# =====================================================================
+# NucSeg-HE .gitignore
+# Quy tắc: KHÔNG commit dữ liệu ảnh, checkpoint, log lớn.
+# Dữ liệu và checkpoint lưu trên Google Drive chung của nhóm.
+# =====================================================================
+
+# ---- Data (licence CC BY-NC-SA / CC BY: không đẩy lên GitHub) ----
+data/raw/*/*
+!data/raw/*/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# data/splits/*.json ĐƯỢC commit (split cố định, cả nhóm dùng chung)
+
+# ---- Training outputs ----
+outputs/**
+!outputs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+wandb/
+lightning_logs/
+runs/
+!results/runs/
+mlruns/
+
+# ---- Results: chỉ commit bảng CSV/MD và hình nhỏ đã chọn lọc ----
+results/runs/**
+!results/runs/.gitkeep
+!results/runs/README.md
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---- Environments ----
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Large files ----
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.svs
+*.tif
+*.tiff
+!tests/fixtures/**
+
+# ---- Report build artefacts ----
+report/**/*.aux
+report/**/*.log
+report/**/*.out
+report/**/*.synctex.gz
+report/**/*.bbl
+report/**/*.blg

@@ -1,0 +1,12 @@
+# Bước 3 — đánh giá ngoài trên TNBC (M4). Chỉ evaluate, không train.
+_base_:
+  - ../../base.yaml
+  - ../../data/tnbc.yaml
+  - ../../model/unet.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/none.yaml
+experiment:
+  name: s3_best_eval_tnbc
+  group: step3_extension
+eval:
+  instance_metrics: true

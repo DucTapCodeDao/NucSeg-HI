@@ -1,0 +1,9 @@
+# U-Net (M2)
+model:
+  name: unet
+  base_channels: 32
+  depth: 5
+  norm: batch
+  in_channels: 3
+  num_classes: 3
+  bilinear: true

@@ -1,0 +1,334 @@
+===============================================================================
+KẾ HOẠCH ĐỒ ÁN MÔN HỌC NHẬP MÔN HỌC SÂU
+===============================================================================
+
+TÊN ĐỀ TÀI
+  Phân đoạn nhân tế bào trong ảnh mô bệnh học nhuộm H&E bằng học sâu:
+  So sánh FCN, U-Net, U-Net++, Attention U-Net và các hàm mất mát
+
+TÊN NGẮN: NucSeg-HE
+NHÓM: 5 thành viên (M1 - M5)
+PHIÊN BẢN: 27/11/2026
+
+Ghi chú: Kế hoạch giả định đồ án kéo dài 8 tuần. Nếu hạn nộp khác, giãn
+hoặc nén các giai đoạn ở Mục 6 theo tỷ lệ tương ứng.
+
+
+-------------------------------------------------------------------------------
+1. MỤC TIÊU
+-------------------------------------------------------------------------------
+
+Mục tiêu chính:
+  1. Xây dựng một pipeline dữ liệu chung, chạy lại được bằng một lệnh, cho
+     ảnh mô bệnh học H&E.
+  2. Huấn luyện và so sánh công bằng 4 kiến trúc: FCN, U-Net, U-Net++,
+     Attention U-Net, trong cùng điều kiện dữ liệu và huấn luyện.
+  3. Khảo sát ảnh hưởng của hàm mất mát (Cross-Entropy, Dice, CE + Dice,
+     CE + Dice + Boundary) đối với bài toán có foreground chiếm tỷ lệ nhỏ.
+  4. Khảo sát augmentation và chuẩn hóa màu (có/không Macenko).
+
+Mục tiêu mở rộng (làm nếu còn thời gian):
+  5. Đánh giá hiệu quả pretrain trên NuInsSeg rồi fine-tune trên MoNuSeg.
+  6. Tách các nhân dính nhau bằng hậu xử lý (watershed) để có kết quả ở
+     mức từng nhân (instance).
+  7. Kiểm tra khả năng tổng quát hóa trên bộ dữ liệu ngoài (TNBC).
+  8. Notebook demo: tải ảnh lên, trả về ảnh có mặt nạ tô màu.
+
+
+-------------------------------------------------------------------------------
+2. MÔ TẢ BÀI TOÁN
+-------------------------------------------------------------------------------
+
+Đầu vào:
+  Ảnh RGB mô bệnh học nhuộm H&E, chụp ở độ phóng đại 40x, từ nhiều cơ quan
+  và nhiều bệnh viện khác nhau.
+
+Đầu ra:
+  - Mặt nạ 3 lớp: nền (0), lõi nhân (1), viền nhân (2).
+  - Từ đó suy ra mặt nạ nhị phân (nhân / nền) và mặt nạ instance (mỗi nhân
+    một nhãn riêng) bằng watershed.
+
+Lưu ý quan trọng:
+  Mặt nạ nhị phân là phân đoạn NGỮ NGHĨA (semantic segmentation), không phải
+  phân đoạn đối tượng (instance segmentation). Các nhân chạm nhau sẽ bị dính
+  thành một khối. Muốn gọi là instance segmentation thì cần lớp "viền" hoặc
+  bản đồ khoảng cách, kèm bước hậu xử lý tách nhân.
+
+Chỉ số đánh giá:
+  - Mức điểm ảnh: Dice, IoU (bắt buộc).
+  - Mức đối tượng: AJI, PQ (bắt buộc nếu báo cáo kết quả instance).
+  - Tính trên ảnh gốc 1000x1000 sau khi ghép các patch, không tính trên patch.
+  - Báo cáo trung bình và độ lệch chuẩn qua 3 lần chạy (3 random seed).
+
+Mức độ mất cân bằng lớp:
+  Trên tập test MoNuSeg, nhân chiếm khoảng 21,6% số điểm ảnh (khoảng 1 điểm
+  ảnh nhân : 3,6 điểm ảnh nền). Đây là mất cân bằng VỪA PHẢI, không phải cực
+  đoan. Tỷ lệ trên tập train và các bộ khác sẽ được đo ở bước kiểm tra dữ
+  liệu. NuInsSeg thưa nhân hơn nhiều so với MoNuSeg.
+
+
+-------------------------------------------------------------------------------
+3. DỮ LIỆU THEO TỪNG GIAI ĐOẠN
+-------------------------------------------------------------------------------
+
+Giai đoạn A - Pretrain (tùy chọn, đồng thời là phương án dự phòng)
+  Bộ dữ liệu : NuInsSeg
+  Nội dung   : 665 ảnh H&E 512x512, 30.698 nhân, 31 cơ quan người và chuột
+  Nhãn       : Gán nhãn thủ công, có sẵn mặt nạ nhị phân/instance, có mặt nạ
+               "vùng mơ hồ" (ambiguous area)
+  Dung lượng : 1,6 GB
+  Giấy phép  : CC BY 4.0
+  Nguồn      : https://zenodo.org/records/10518968
+               https://www.kaggle.com/datasets/ipateam/nuinsseg
+
+Giai đoạn B - Huấn luyện và validation
+  Bộ dữ liệu : MoNuSeg 2018, tập train (30 ảnh)
+  Nội dung   : Ảnh H&E 1000x1000, 40x, 7 cơ quan, khoảng 21.600 nhân
+  Nhãn       : Thủ công, dạng đa giác XML (cần chuyển sang mặt nạ)
+  Chia       : 24 ảnh train / 6 ảnh validation, chia theo nguyên ảnh (trước
+               khi cắt patch), cố định seed, phủ nhiều cơ quan nhất có thể
+  Giấy phép  : CC BY-NC-SA 4.0
+  Nguồn      : https://monuseg.grand-challenge.org/Data/
+
+Giai đoạn C - Kiểm thử cuối cùng
+  Bộ dữ liệu : MoNuSeg 2018, tập test (14 ảnh)
+  Nội dung   : Khoảng 7.000 nhân, có thêm phổi và não (không có trong train)
+  Quy tắc    : Chỉ chạy MỘT LẦN ở cuối đồ án. Không dùng để chọn mô hình,
+               chỉnh siêu tham số hay tính tham chiếu chuẩn hóa màu.
+
+Giai đoạn D - Kiểm tra bên ngoài (tùy chọn)
+  Bộ dữ liệu : TNBC v1.1
+  Nội dung   : 50 ảnh H&E 512x512, 11 bệnh nhân ung thư vú, Institut Curie
+  Dung lượng : 25 MB
+  Giấy phép  : CC BY 4.0
+  Nguồn      : https://zenodo.org/records/2579118
+
+Bộ dữ liệu bổ sung (chỉ dùng nếu dư thời gian):
+  PanNuke - 7.901 ảnh 256x256, 19 loại mô, nhãn bán tự động,
+  CC BY-NC-SA 4.0, https://huggingface.co/datasets/RationAI/PanNuke
+  Lưu ý: mô hình gán nhãn của PanNuke được khởi tạo một phần từ dữ liệu
+  họ MoNuSeg, nên kết quả không hoàn toàn độc lập.
+
+KHÔNG sử dụng:
+  - CoNSeP: link chính thức yêu cầu đăng nhập, chỉ có bản sao không chính
+    thức trên Kaggle, không ghi rõ giấy phép, chỉ có mô đại tràng.
+  - Data Science Bowl 2018: phần lớn là ảnh huỳnh quang, không phải H&E,
+    nên không phù hợp để pretrain cho bài toán này.
+
+Quy tắc về dữ liệu ngoài:
+  Thử thách MoNuSeg cấm dùng dữ liệu ngoài khi huấn luyện. Kết quả có pretrain
+  NuInsSeg phải được báo cáo tách riêng với kết quả chỉ dùng MoNuSeg.
+
+
+-------------------------------------------------------------------------------
+4. CHIẾN LƯỢC TRIỂN KHAI
+-------------------------------------------------------------------------------
+
+4.1. Nguyên tắc chung
+  - Một repo GitHub chung, một pipeline dữ liệu chung, một vòng lặp huấn
+    luyện chung. Mỗi kiến trúc chỉ là một file mô hình + một file cấu hình.
+  - So sánh công bằng: cùng split, cùng augmentation, cùng kích thước crop,
+    cùng optimizer và lịch learning rate, cùng số bước huấn luyện, cùng tiêu
+    chí chọn checkpoint (Dice trên validation).
+  - Ghi số tham số của từng mô hình vào bảng kết quả. Nếu dùng encoder có sẵn
+    (ví dụ ResNet34) thì cả 4 mô hình dùng cùng encoder.
+  - Mỗi cấu hình chạy 3 seed, báo cáo trung bình ± độ lệch chuẩn.
+  - Lưu log, cấu hình và checkpoint lên Google Drive chung.
+
+4.2. Tiền xử lý
+  - Chuyển mọi bộ dữ liệu về cùng định dạng: ảnh RGB PNG + mặt nạ instance
+    16-bit + mặt nạ 3 lớp (nền / lõi / viền).
+  - Cắt patch ngẫu nhiên 256x256 khi huấn luyện; khi suy luận dùng các tile
+    chồng lấn rồi ghép có trộn (blending) để tránh lỗi ở vùng viền.
+  - Augmentation: lật, xoay 90 độ, co giãn nhẹ, làm mờ, nhiễu, thay đổi màu
+    trong không gian HED/HSV.
+  - Chuẩn hóa màu Macenko: KHÔNG bắt buộc, làm thí nghiệm có/không. Nghiên
+    cứu của Tellez và cộng sự (2019, bài toán phân loại) cho thấy augmentation
+    màu quan trọng hơn chuẩn hóa màu.
+
+4.3. Thứ tự thí nghiệm
+  Bước 1 - Thí nghiệm hàm mất mát (trên U-Net):
+           CE, Dice, CE + Dice, CE + Dice + Boundary  -> 4 cấu hình
+  Bước 2 - Thí nghiệm kiến trúc (dùng hàm mất mát tốt nhất ở Bước 1):
+           FCN, U-Net++, Attention U-Net (U-Net đã có)  -> 3 cấu hình
+  Tổng   : 7 cấu hình x 3 seed = 21 lần chạy
+           (nếu chạy lưới đầy đủ 4 x 4 thì cần 48 lần chạy, không cần thiết)
+  Bước 3 - Thí nghiệm mở rộng (tùy chọn):
+           - Mô hình tốt nhất: có/không Macenko
+           - Mô hình tốt nhất: có/không pretrain NuInsSeg
+           - Mô hình tốt nhất: có/không watershed (đo AJI, PQ)
+           - Mô hình tốt nhất: đánh giá trên TNBC
+
+4.4. Môi trường
+  Google Colab (GPU miễn phí, có hạn mức). Mỗi thành viên dùng tài khoản
+  Colab riêng để chia tải. Kaggle Notebooks là phương án dự phòng về GPU.
+  Ước lượng thời gian mỗi lần chạy sau khi chạy thử U-Net ở tuần 2-3.
+
+
+-------------------------------------------------------------------------------
+5. PHÂN CÔNG CÔNG VIỆC
+-------------------------------------------------------------------------------
+
+Mỗi thành viên phụ trách một mô hình VÀ một phần việc chung, để khối lượng
+đều nhau và không ai phải chờ người khác quá lâu.
+
+M1 - Dữ liệu + FCN
+  - Tải dữ liệu, chuyển XML sang mặt nạ, kiểm tra chất lượng dữ liệu
+  - Chia split cố định, cắt patch, ghép tile khi suy luận
+  - Cài đặt FCN (có skip connection) làm baseline
+
+M2 - Khung huấn luyện + U-Net
+  - Vòng lặp huấn luyện chung, file cấu hình, ghi log, lưu checkpoint
+  - Hàm tính chỉ số: Dice, IoU, AJI, PQ (có kiểm thử trên ví dụ nhỏ)
+  - Cài đặt U-Net chuẩn; chạy U-Net đầu tiên để xác nhận toàn bộ pipeline
+
+M3 - U-Net++ + Pretrain
+  - Cài đặt U-Net++ (skip connection dày đặc)
+  - Chuẩn bị NuInsSeg (dùng mặt nạ vùng mơ hồ để loại khỏi loss)
+  - Thí nghiệm pretrain NuInsSeg -> fine-tune MoNuSeg
+
+M4 - Attention U-Net + Hậu xử lý + Trực quan hóa
+  - Cài đặt Attention U-Net (attention gate)
+  - Watershed tách nhân dính nhau, đo AJI/PQ
+  - Ảnh overlay, hình cho báo cáo, notebook demo
+
+M5 - Hàm mất mát + Augmentation
+  - Cài đặt CE, Dice, Boundary Loss và các tổ hợp
+  - Pipeline augmentation, thí nghiệm có/không Macenko
+  - Chạy thí nghiệm hàm mất mát (Bước 1) trên U-Net
+
+Cả nhóm
+  - Mỗi người viết phần báo cáo cho phần mình phụ trách
+  - Cùng tổng hợp bảng kết quả, phân tích lỗi theo cơ quan, làm slide
+  - Review code chéo: mỗi pull request có ít nhất 1 người khác xem
+
+Phụ thuộc:
+  M1 (dữ liệu) và M2 (khung huấn luyện) phải xong trước tuần 3. M5 cần chọn
+  xong hàm mất mát trước khi M1, M3, M4 chạy thí nghiệm kiến trúc chính thức.
+  Trong lúc chờ, M3, M4, M5 viết và kiểm thử code mô hình/loss trên dữ liệu
+  giả.
+
+
+-------------------------------------------------------------------------------
+6. TIẾN ĐỘ (GIẢ ĐỊNH 8 TUẦN)
+-------------------------------------------------------------------------------
+
+Tuần 1    Lập repo, quy ước code, tải dữ liệu, đọc tài liệu
+          Mốc: tải được MoNuSeg và NuInsSeg, lưu bản sao lên Drive nhóm
+Tuần 2    Pipeline dữ liệu, báo cáo kiểm tra dữ liệu, khung huấn luyện
+          Mốc: một batch huấn luyện hiển thị đúng ảnh + mặt nạ
+Tuần 3    Chạy U-Net đầu tiên, hoàn thiện chỉ số, ghép tile
+          Mốc: U-Net có Dice validation; ước lượng thời gian mỗi lần chạy
+Tuần 4    Thí nghiệm hàm mất mát (Bước 1); hoàn thiện code 3 kiến trúc còn lại
+          Mốc: chọn được hàm mất mát
+Tuần 5-6  Thí nghiệm kiến trúc (Bước 2), 3 seed mỗi cấu hình
+          Mốc: bảng so sánh 4 kiến trúc trên validation
+Tuần 6-7  Thí nghiệm mở rộng (Bước 3), watershed, demo
+Tuần 7    Chạy tập test MoNuSeg MỘT LẦN, phân tích lỗi
+Tuần 8    Viết báo cáo, làm slide, tập thuyết trình
+
+
+-------------------------------------------------------------------------------
+7. RỦI RO VÀ PHƯƠNG ÁN DỰ PHÒNG
+-------------------------------------------------------------------------------
+
+7.1. Ba mức phạm vi
+  Mức tối thiểu (vẫn đủ yêu cầu môn học):
+    FCN + U-Net + thí nghiệm hàm mất mát trên MoNuSeg, đo Dice/IoU,
+    có ảnh overlay.
+  Mức chuẩn:
+    Thêm U-Net++ và Attention U-Net, 3 seed mỗi cấu hình.
+  Mức mở rộng:
+    Thêm pretrain NuInsSeg, watershed + AJI/PQ, kiểm tra TNBC, demo.
+
+  Nếu đến cuối tuần 5 chưa có kết quả U-Net ổn định thì chốt ở mức tối thiểu
+  và dồn người sang hoàn thiện mức đó.
+
+7.2. Các rủi ro cụ thể
+
+Rủi ro 1: Không tải được MoNuSeg (link hỏng hoặc yêu cầu đăng nhập)
+  Dấu hiệu : Hết tuần 1 vẫn chưa có dữ liệu
+  Xử lý    : Dùng NuInsSeg làm bộ chính, chia train/val/test theo nguyên ảnh
+             và tách theo cơ quan; dùng TNBC làm tập kiểm tra ngoài.
+
+Rủi ro 2: Overfitting (chỉ có 30 ảnh train)
+  Dấu hiệu : Loss train giảm nhưng Dice validation đứng yên hoặc giảm
+  Xử lý    : (1) tăng augmentation, nhất là augmentation màu;
+             (2) dùng encoder pretrained ImageNet (ví dụ qua thư viện
+                 segmentation_models_pytorch) cho cả 4 mô hình;
+             (3) pretrain trên NuInsSeg rồi fine-tune;
+             (4) early stopping theo Dice validation.
+
+Rủi ro 3: Mô hình tự cài đặt cho kết quả kém
+  Dấu hiệu : Dice validation của U-Net dưới 0,70 vào cuối tuần 4
+             (ngưỡng nội bộ của nhóm)
+  Xử lý    : Kiểm tra lại dữ liệu trước (overlay mặt nạ, chuẩn hóa ảnh,
+             nhãn có bị lệch không); sau đó chuyển sang cài đặt có sẵn của
+             thư viện (segmentation_models_pytorch, MONAI) hoặc repo GitHub
+             công khai, ghi rõ nguồn trong báo cáo.
+
+Rủi ro 4: Lỗi ghép patch ở vùng viền
+  Dấu hiệu : Đường kẻ hoặc nhân bị cắt dọc theo biên tile trên ảnh dự đoán
+  Xử lý    : Tile chồng lấn + trộn có trọng số; kiểm thử bằng "mô hình đồng
+             nhất" (đầu ra = đầu vào) phải ghép lại đúng ảnh gốc.
+
+Rủi ro 5: Hết hạn mức GPU Colab
+  Dấu hiệu : Bị ngắt phiên, không cấp GPU
+  Xử lý    : Chia lần chạy cho 5 tài khoản; chuyển sang Kaggle Notebooks;
+             giảm từ 3 seed xuống 2 seed; lưu checkpoint thường xuyên để
+             chạy tiếp.
+
+Rủi ro 6: Kết quả các kiến trúc chênh nhau quá ít
+  Dấu hiệu : Khác biệt nhỏ hơn độ lệch chuẩn giữa các seed
+  Xử lý    : Đây vẫn là một kết quả hợp lệ. Báo cáo trung thực, kèm phân
+             tích theo từng cơ quan, theo nhân nhỏ/lớn, và ảnh minh họa các
+             trường hợp lỗi.
+
+Rủi ro 7: Một thành viên không hoàn thành phần việc
+  Dấu hiệu : Trễ mốc quá 1 tuần
+  Xử lý    : Vì mọi mô hình dùng chung khung huấn luyện, người khác có thể
+             nhận thêm một file mô hình mà không phải làm lại từ đầu. Bỏ phần
+             mở rộng tương ứng nếu cần.
+
+7.3. Nếu đồ án "thất bại" (kết quả cuối cùng không tốt)
+  Vẫn có thể nộp một báo cáo đạt yêu cầu nếu có:
+  - Pipeline dữ liệu hoàn chỉnh và báo cáo kiểm tra dữ liệu
+  - Ít nhất một baseline (U-Net) chạy đúng, có Dice/IoU trên tập test
+  - So sánh các hàm mất mát
+  - Phân tích nguyên nhân: overfitting, khác biệt màu nhuộm giữa bệnh viện,
+    nhân dính nhau, cơ quan không có trong tập train (phổi, não)
+  - Đề xuất hướng cải thiện có căn cứ
+
+
+-------------------------------------------------------------------------------
+8. SẢN PHẨM BÀN GIAO
+-------------------------------------------------------------------------------
+
+  1. Repo GitHub: code, cấu hình, hướng dẫn chạy lại
+  2. Báo cáo kiểm tra dữ liệu (số ảnh, số nhân, tỷ lệ foreground, lỗi)
+  3. Bảng so sánh: 4 kiến trúc và 4 hàm mất mát theo Dice, IoU
+     (thêm AJI, PQ nếu có watershed), kèm số tham số
+  4. Ảnh gốc kèm mặt nạ tô màu đè lên, gồm cả trường hợp tốt và lỗi
+  5. Notebook demo trên Colab (tùy chọn)
+  6. Báo cáo cuối kỳ và slide thuyết trình
+
+
+-------------------------------------------------------------------------------
+9. TÀI LIỆU THAM KHẢO
+-------------------------------------------------------------------------------
+
+  - MoNuSeg: https://monuseg.grand-challenge.org/Data/
+    Kumar và cộng sự, IEEE TMI 2017
+  - NuInsSeg: https://zenodo.org/records/10518968
+    Mahbod và cộng sự, Scientific Data 2024
+  - TNBC: https://zenodo.org/records/2579118
+    Naylor và cộng sự, IEEE TMI 2019
+  - PanNuke: https://huggingface.co/datasets/RationAI/PanNuke
+  - So sánh các bộ dữ liệu nhân tế bào (NucFuseRank, 2026):
+    https://arxiv.org/abs/2601.20104
+  - Augmentation và chuẩn hóa màu (Tellez và cộng sự, 2019):
+    https://arxiv.org/abs/1902.06543
+  - Tỷ lệ điểm ảnh nhân trên tập test MoNuSeg:
+    https://arxiv.org/abs/2606.07633
+
+===============================================================================

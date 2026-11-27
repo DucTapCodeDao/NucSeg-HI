@@ -1,0 +1,4 @@
+loss:
+  name: dice
+  classes: [1, 2]
+  smooth: 1.0

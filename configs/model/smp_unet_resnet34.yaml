@@ -1,0 +1,8 @@
+# PHƯƠNG ÁN DỰ PHÒNG (Rủi ro 2/3): encoder ResNet34 pretrained ImageNet.
+# Nếu dùng, CẢ 4 mô hình phải dùng cùng encoder và ghi nguồn trong báo cáo.
+model:
+  name: smp_unet
+  encoder_name: resnet34
+  encoder_weights: imagenet
+  in_channels: 3
+  num_classes: 3

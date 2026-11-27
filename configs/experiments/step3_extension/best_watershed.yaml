@@ -1,0 +1,14 @@
+# Bước 3 — mô hình tốt nhất + watershed, đo AJI/PQ (M4). Dùng scripts/evaluate.py, không cần train lại.
+_base_:
+  - ../../base.yaml
+  - ../../data/monuseg.yaml
+  - ../../model/unet.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s3_best_watershed
+  group: step3_extension
+postprocess:
+  method: watershed
+eval:
+  instance_metrics: true

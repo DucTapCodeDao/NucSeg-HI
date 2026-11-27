@@ -1,0 +1,10 @@
+# Bước 1 — thí nghiệm hàm mất mát trên U-Net (người chạy: M5)
+_base_:
+  - ../../base.yaml
+  - ../../data/monuseg.yaml
+  - ../../model/unet.yaml
+  - ../../loss/dice.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s1_unet_dice
+  group: step1_loss

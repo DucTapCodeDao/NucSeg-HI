@@ -1,0 +1,14 @@
+# Bước 3 — fine-tune MoNuSeg từ checkpoint NuInsSeg (M3)
+_base_:
+  - ../../base.yaml
+  - ../../data/monuseg.yaml
+  - ../../model/unet.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s3_finetune_from_nuinsseg
+  group: step3_extension
+train:
+  init_from: outputs/s3_pretrain_nuinsseg/seed${seed}/checkpoints/best.pt   # ${seed} được thay khi chạy
+  optimizer:
+    lr: 3.0e-4   # TODO(M3): chọn LR fine-tune

@@ -1,0 +1,6 @@
+# =====================================================================
+# Hàm mất mát TỐT NHẤT sau Bước 1 — M5 cập nhật file này ở cuối tuần 4.
+# Mọi thí nghiệm Bước 2/3 kế thừa file này, nên chỉ cần sửa MỘT chỗ.
+# Hiện tạm trỏ CE + Dice cho tới khi có kết quả.
+# =====================================================================
+_base_: [ce_dice.yaml]

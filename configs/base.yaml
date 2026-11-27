@@ -1,0 +1,65 @@
+# =====================================================================
+# base.yaml — cấu hình CHUNG cho mọi thí nghiệm (quy tắc so sánh công bằng, Mục 4.1)
+# KHÔNG sửa file này cho riêng một mô hình. Muốn thay đổi -> mở PR, cả nhóm đồng ý.
+# Các giá trị đánh dấu TBD sẽ chốt sau lần chạy U-Net đầu tiên (tuần 3).
+# =====================================================================
+project: NucSeg-HE
+seed: 0                      # ghi đè bằng --seed hoặc --set seed=1
+seeds: [0, 1, 2]             # 3 seed / cấu hình (Mục 2)
+
+paths:
+  data_root: data
+  output_root: outputs       # trên Colab: symlink tới Google Drive (docs/colab_guide.md)
+
+data:
+  dataset: monuseg
+  num_classes: 3             # 0 nền, 1 lõi nhân, 2 viền nhân
+  crop_size: 256
+  boundary_width: 2          # px, dùng khi tạo sem3_masks (M1)
+  batch_size: 8              # TBD theo VRAM Colab (T4 16GB)
+  num_workers: 2
+  samples_per_epoch: 1000
+  stain_norm: none           # none | macenko  (thí nghiệm mở rộng, M5)
+
+train:
+  max_steps: 20000           # TBD sau khi đo thời gian ở tuần 3 — GIỐNG NHAU cho mọi run
+  log_every: 50
+  val_every: 500
+  amp: true
+  grad_clip: 1.0
+  init_from: null            # checkpoint để fine-tune (pretrain NuInsSeg, M3)
+  optimizer:
+    name: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+  scheduler:
+    name: cosine
+    warmup_steps: 500
+    min_lr_ratio: 0.01
+  checkpoint:
+    monitor: val/dice        # tiêu chí chọn checkpoint chung (Mục 4.1)
+    mode: max
+    save_last: true
+  early_stopping:
+    enabled: false
+    patience_evals: 10
+
+inference:
+  tile_size: 256
+  overlap: 64
+  blend: gaussian            # gaussian | uniform
+  tta: false
+
+postprocess:
+  method: cc                 # cc (connected components) | watershed (M4)
+  fg_threshold: 0.5
+  marker_threshold: 0.5
+  min_marker_size: 10
+  min_size: 10
+
+eval:
+  instance_metrics: false    # true -> tính thêm AJI, PQ
+
+logging:
+  wandb: false
+  wandb_project: nucseg-he

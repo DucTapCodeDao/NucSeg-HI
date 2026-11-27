@@ -1,0 +1,10 @@
+# Ablation tùy chọn: chỉ augmentation hình học, không đổi màu
+augment:
+  enabled: true
+  flip: true
+  rot90: true
+  scale: [0.9, 1.1]
+  blur_p: 0.0
+  noise_p: 0.0
+  hed_jitter: 0.0
+  hsv_jitter: [0.0, 0.0, 0.0]

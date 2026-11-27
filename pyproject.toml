@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nucseg"
+version = "0.1.0"
+description = "NucSeg-HE: nuclei segmentation in H&E histopathology (FCN, U-Net, U-Net++, Attention U-Net, loss study)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "NucSeg-HE team (M1-M5)" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-image>=0.21",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "tqdm>=4.65",
+    "tabulate>=0.9",
+    "torch>=2.1",
+    "torchvision>=0.16",
+]
+
+[project.optional-dependencies]
+smp = ["segmentation-models-pytorch>=0.3.3", "timm>=0.9"]
+aug = ["albumentations>=1.4"]
+stain = ["torchstain>=1.3"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.5", "pre-commit>=3.5", "nbstripout>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "scripts", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E501", "NPY002"]  # legacy np.random.seed is intended in utils/seed.py
+
+[tool.ruff.lint.isort]
+known-first-party = ["nucseg"]
+
+# --------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "slow: tests that take more than a few seconds",
+    "gpu: tests that need a CUDA GPU",
+    "data: tests that need the real datasets under data/processed",
+]

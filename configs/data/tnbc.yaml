@@ -1,0 +1,3 @@
+# TNBC — CHỈ dùng để đánh giá ngoài, không train, không chọn mô hình.
+data:
+  dataset: tnbc

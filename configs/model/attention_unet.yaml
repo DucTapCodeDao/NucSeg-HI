@@ -1,0 +1,8 @@
+# Attention U-Net (M4)
+model:
+  name: attention_unet
+  base_channels: 32
+  depth: 5
+  norm: batch
+  in_channels: 3
+  num_classes: 3

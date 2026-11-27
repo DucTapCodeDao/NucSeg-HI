@@ -1,0 +1,4 @@
+# NuInsSeg — pretrain (M3) / phương án dự phòng (Rủi ro 1). Có ignore_masks (vùng mơ hồ).
+data:
+  dataset: nuinsseg
+  use_ignore_mask: true

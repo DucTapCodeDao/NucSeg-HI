@@ -1,0 +1,12 @@
+# Bước 3 — mô hình tốt nhất + Macenko (M5). Đổi model/ thành mô hình tốt nhất sau Bước 2.
+_base_:
+  - ../../base.yaml
+  - ../../data/monuseg.yaml
+  - ../../model/unet.yaml
+  - ../../loss/BEST.yaml
+  - ../../augment/default.yaml
+experiment:
+  name: s3_best_macenko
+  group: step3_extension
+data:
+  stain_norm: macenko
