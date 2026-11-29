@@ -1,6 +1,6 @@
 """TNBC v1.1 -> common format (external test set, optional — plan Giai đoạn D).
 
-OWNER: M1 (conversion). Evaluation run: M4.
+OWNER: M4 (conversion + evaluation; moved from M1, 4-week plan).
 STATUS: TODO
 
 TNBC: 50 images 512x512 from 11 breast-cancer patients. Folders ``Slide_XX``
@@ -19,6 +19,6 @@ from nucseg.utils.notimpl import todo
 def convert_tnbc(raw_dir: str | Path = "data/raw/tnbc",
                  out_dir: str | Path = "data/processed/tnbc",
                  boundary_width: int = 2) -> None:
-    """TODO(M1): read Slide_xx/GT_xx pairs, label connected components -> inst_masks,
+    """TODO(M4): read Slide_xx/GT_xx pairs, label connected components -> inst_masks,
     instance_to_sem3 -> sem3_masks, meta.csv with column ``patient``."""
-    raise todo("M1", "convert_tnbc")
+    raise todo("M4", "convert_tnbc")

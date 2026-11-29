@@ -1,310 +1,325 @@
 ===============================================================================
-NucSeg-HE — TÌNH TRẠNG THIẾT LẬP REPO VÀ VIỆC CÒN LẠI (M1 - M5)
+NucSeg-HI — TÌNH TRẠNG REPO VÀ KẾ HOẠCH 4 TUẦN CÒN LẠI (M1 - M5)
 ===============================================================================
-Ngày lập: 27/11/2026
-Căn cứ : docs/KE_HOACH_DU_AN_PHAN_DOAN_NHAN_TE_BAO.txt (kế hoạch 8 tuần)
+Cập nhật : 27/11/2026 — rút từ kế hoạch 8 tuần xuống 4 TUẦN (28 ngày)
+Căn cứ   : docs/KE_HOACH_DU_AN_PHAN_DOAN_NHAN_TE_BAO.txt
 
-Cách đọc file này:
-  [x] = đã làm xong khi thiết lập repo (chạy được ngay)
-  [ ] = việc còn lại, có ghi người phụ trách, file cần sửa, hạn (theo tuần)
-  "Test nghiệm thu" = file test sẽ tự chạy (thay vì SKIP) khi bạn cài xong hàm.
+Quy ước ngày: N1 = ngày đầu tiên của 4 tuần, N28 = ngày nộp.
+  Tuần 1 = N1-N7, Tuần 2 = N8-N14, Tuần 3 = N15-N21, Tuần 4 = N22-N28.
+  -> Điền ngày thật vào bảng ở PHẦN B trước khi bắt đầu.
 
-Nguyên tắc stub: mọi hàm chưa làm đều có dòng
-      raise todo("Mx", "...")
-Cài xong thì XÓA dòng đó. pytest coi hàm chưa làm là SKIPPED (CI vẫn xanh),
-nên lệnh `pytest -rs` cho ra đúng danh sách việc còn lại của từng người:
-      pytest -rs | grep "TODO(M1)"
+Ký hiệu:
+  [x] đã làm khi thiết lập repo       [ ] việc còn lại
+  (hạn Nx) = phải xong trước hết ngày x
+  "Test:"  = file test tự chạy (thay vì SKIP) khi cài xong hàm
 
-
--------------------------------------------------------------------------------
-PHẦN A. NHỮNG GÌ ĐÃ THIẾT LẬP
--------------------------------------------------------------------------------
-
-A1. Cấu trúc thư mục (chi tiết trong README.md, mục 2)
-  [x] configs/          31 file YAML: base, data, model, loss, augment,
-                        experiments/step1_loss (4), step2_arch (4),
-                        step3_extension (5), debug_tiny
-  [x] src/nucseg/       package Python: data, models, losses, metrics,
-                        postprocess, engine, viz, utils
-  [x] scripts/          16 điểm chạy dòng lệnh + 3 script bash
-  [x] tests/            12 file test (tiêu chí nghiệm thu cho từng module)
-  [x] notebooks/        5 notebook Colab (quickstart, data, sanity, kết quả, demo)
-  [x] docs/             kế hoạch gốc, giao thức thí nghiệm, data card, mẫu báo
-                        cáo QC, nhật ký thí nghiệm, ngân sách GPU, hướng dẫn
-                        Colab, quy ước code, git, tài liệu tham khảo, biên bản họp
-  [x] report/           9 phần báo cáo (đã ghi người viết) + references.bib
-  [x] slides/           dàn ý thuyết trình
-  [x] data/ outputs/    có sẵn chỗ, bị gitignore (chỉ data/splits/*.json được commit)
-  [x] results/          tables/ figures/ cho bảng và hình được commit
-
-A2. Hạ tầng đã cài đặt và chạy được
-  [x] Hệ thống config YAML: kế thừa `_base_`, ghi đè `--set key=value`,
-      placeholder `${seed}` (src/nucseg/utils/config.py)
-  [x] Registry mô hình / hàm mất mát: thêm kiến trúc = 1 file + 1 YAML,
-      không sửa vòng lặp huấn luyện (utils/registry.py)
-  [x] Seed, đọc/ghi ảnh và mặt nạ 16-bit, đếm tham số, git hash (utils/)
-  [x] Khối dùng chung ConvBlock / Down / upsample_like (models/blocks.py)
-  [x] Wrapper segmentation_models_pytorch làm phương án dự phòng
-      (models/smp_models.py — Rủi ro 2, 3)
-  [x] ComboLoss: tổng có trọng số các loss (losses/combo.py)
-  [x] Optimizer + LR schedule (cosine/poly/constant, warmup) (engine/optim.py)
-  [x] Lưu/khôi phục checkpoint an toàn khi Colab bị ngắt (engine/checkpoint.py)
-  [x] Logger CSV (+ tùy chọn W&B) (engine/logger.py)
-  [x] Tổng hợp mean ± std qua seed -> bảng CSV/Markdown
-      (engine/aggregate.py, scripts/aggregate_results.py)
-  [x] KHÓA TẬP TEST MoNuSeg: load_split("monuseg","test") báo lỗi; chỉ
-      scripts/run_test_once.py mở được và ghi results/TEST_SET_LOCK.json
-  [x] Baseline hậu xử lý "không watershed" (connected components)
-  [x] Test tự động quy tắc so sánh công bằng: mọi config trong cùng một bước
-      phải giống nhau về train/data/augment/inference; 4 mô hình cùng
-      base_channels/depth/norm (tests/test_config.py)
-  [x] Hook pytest: hàm chưa cài -> SKIPPED kèm "TODO(Mx): ..."
-
-A3. Quy trình nhóm
-  [x] CI GitHub Actions: ruff + pytest (CPU) cho mỗi push/PR (.github/workflows/ci.yml)
-  [x] Template Pull Request, Issue (task / bug / experiment)
-  [x] CODEOWNERS (mẫu — cần điền username, xem Phần C)
-  [x] pre-commit: ruff, chặn file > 2 MB, xóa output notebook
-  [x] CONTRIBUTING.md: quy ước nhánh, commit, PR, thí nghiệm
-  [x] .gitignore chặn dữ liệu, checkpoint, ảnh .tif/.svs
-  [x] LICENSE MIT cho code (dữ liệu giữ giấy phép gốc)
-
-A4. Đã kiểm tra
-  [x] `pytest`: 0 lỗi; test hạ tầng PASS; test của M1-M5 SKIPPED (chờ cài)
-  [x] `ruff check src scripts tests`: sạch
-  [x] scripts/count_params.py, train.py, aggregate_results.py chạy được và
-      báo đúng phần nào còn TODO
-  [ ] CHƯA kiểm tra trên Colab GPU / dữ liệu thật (chưa có dữ liệu và chưa có
-      mô hình) — việc của tuần 2-3.
+Mọi hàm chưa làm đều có dòng  raise todo("Mx", "...").  Cài xong thì XÓA dòng
+đó. Xem danh sách việc còn lại của bạn:   pytest -rs | grep "TODO(M3)"
 
 
 -------------------------------------------------------------------------------
-PHẦN B. VIỆC CÒN LẠI THEO TỪNG THÀNH VIÊN
+PHẦN A. NHỮNG GÌ ĐÃ CÓ SẴN TRONG REPO
 -------------------------------------------------------------------------------
+  [x] Cấu trúc thư mục đầy đủ (README.md mục 2): configs/, src/nucseg/,
+      scripts/, tests/, notebooks/, docs/, report/, slides/, results/
+  [x] 31 file config YAML: base, data, model, loss, augment, thí nghiệm
+      Bước 1 (4), Bước 2 (4), Bước 3 (5), debug_tiny
+  [x] Hạ tầng chạy được: config (kế thừa _base_, --set, ${seed}), registry
+      mô hình/loss, seed, đọc/ghi ảnh + mặt nạ 16-bit, khối ConvBlock dùng
+      chung, wrapper segmentation_models_pytorch (dự phòng), ComboLoss,
+      optimizer + LR schedule, lưu/khôi phục checkpoint, logger CSV, tổng hợp
+      mean ± std qua seed, baseline hậu xử lý connected components
+  [x] Khóa tập test MoNuSeg: chỉ scripts/run_test_once.py mở được
+  [x] Test tự kiểm tra quy tắc so sánh công bằng (tests/test_config.py)
+  [x] CI GitHub Actions, template PR/Issue, CODEOWNERS (mẫu), pre-commit,
+      CONTRIBUTING.md, .gitignore chặn dữ liệu/checkpoint, LICENSE MIT
+  [x] Docs, 9 phần báo cáo, 5 notebook Colab, references.bib
+  [x] Đã kiểm tra: pytest 26 passed / 0 failed / 41 skipped (chờ M1-M5),
+      ruff sạch
+  [ ] CHƯA chạy trên Colab GPU / dữ liệu thật
 
-Thứ tự phụ thuộc (Mục 5 kế hoạch):
-  M1 (dữ liệu) + M2 (khung huấn luyện) phải xong TRƯỚC TUẦN 3.
-  M5 chốt hàm mất mát (configs/loss/BEST.yaml) cuối tuần 4, TRƯỚC khi
-  M1, M3, M4 chạy thí nghiệm kiến trúc chính thức.
-  Trong lúc chờ: M3, M4, M5 viết + test code trên dữ liệu giả (test đã có sẵn).
 
-Interface chung (KHÔNG đổi khi chưa báo cả nhóm):
-  - Dataset trả dict: image (3,H,W) float, mask (H,W) int64 {0,1,2},
-    ignore (H,W) bool, id str  [+ inst cho FullImageDataset]
-  - Model: forward(x (B,3,H,W)) -> logits (B,3,H,W), không softmax
-  - Loss : loss(logits, target, ignore=None, batch=None) -> scalar
-  - Lớp  : 0 nền, 1 lõi nhân, 2 viền nhân
+-------------------------------------------------------------------------------
+PHẦN B. THAY ĐỔI SO VỚI KẾ HOẠCH 8 TUẦN (cả nhóm đọc kỹ)
+-------------------------------------------------------------------------------
+B1. Phạm vi
+  BẮT BUỘC (mức chuẩn):
+    - Pipeline dữ liệu MoNuSeg + báo cáo kiểm tra dữ liệu
+    - Bước 1: 4 hàm mất mát trên U-Net
+    - Bước 2: FCN, U-Net, U-Net++, Attention U-Net với loss tốt nhất
+    - Dice/IoU, 3 seed (hết GPU -> 2 seed, ghi rõ trong báo cáo)
+    - Watershed + AJI/PQ trên mô hình tốt nhất (chỉ đánh giá, không train
+      thêm -> rẻ)
+    - Ảnh overlay tốt/lỗi, test MoNuSeg MỘT LẦN, báo cáo + slide
+  CHỈ LÀM NẾU CÒN GPU SAU N18 (theo thứ tự ưu tiên):
+    1. Đánh giá TNBC (chỉ suy luận, ~vài phút)
+    2. Có/không Macenko (3 run)
+    3. Notebook demo
+    4. Pretrain NuInsSeg -> fine-tune (tốn nhất, khả năng cao sẽ bỏ)
+
+B2. Chia lại việc để không ai bị nghẽn ở tuần 1
+  - Ghép tile (tiling.py): M1 -> M3     (M1 quá tải dữ liệu ở tuần 1)
+  - AJI, PQ (metrics/instance.py): M2 -> M4  (M4 vốn phụ trách AJI/PQ khi
+    làm watershed; M2 tập trung trainer)
+  - Chuyển đổi TNBC (data/tnbc.py): M1 -> M4  (M4 chạy đánh giá TNBC)
+  - Bước 1 (12 run) chia cho CẢ 5 tài khoản Colab, không dồn cho M5
+
+B3. Thời gian huấn luyện
+  - train.max_steps sẽ GIẢM so với 20000 để mỗi run <= ~45-60 phút trên T4.
+    M2 chốt ngày N9 sau khi đo (configs/base.yaml, PR cả nhóm duyệt).
+  - Cả nhóm chạy song song trên 5 tài khoản Colab (+ Kaggle dự phòng).
+
+B4. Điểm quyết định phạm vi (thay cho "cuối tuần 5")
+  - N10: nếu U-Net chưa ra Dice val hợp lý (>= ~0,70) -> kiểm tra dữ liệu
+    (M1+M2) trong 1 ngày, rồi chuyển sang configs/model/smp_unet_resnet34.yaml
+    cho cả 4 mô hình (Rủi ro 3).
+  - N14: nếu Bước 1 chưa xong -> chốt MỨC TỐI THIỂU (FCN + U-Net + so sánh
+    loss, Dice/IoU, overlay) và dồn người hoàn thiện mức đó.
+
+B5. Phụ thuộc chính
+  M1 Dataset (N5) + M2 trainer/U-Net (N6)  ->  chạy thử end-to-end (N7)
+  -> U-Net đầu tiên (N9) -> Bước 1 (N10-N13) -> M5 chốt BEST.yaml (N14)
+  -> Bước 2 (N15-N19) -> chốt mô hình tốt nhất (N19) -> watershed/mở rộng
+  (N18-N21) -> test MỘT LẦN (N22) -> báo cáo/slide (N22-N28)
+  Trong lúc chờ dữ liệu thật: M3, M4, M5 viết code và chạy test trên dữ liệu
+  giả (test đã có sẵn trong tests/).
+
+
+-------------------------------------------------------------------------------
+PHẦN C. LỊCH TỔNG QUAN 4 TUẦN
+-------------------------------------------------------------------------------
+Tuần 1 (N1-N7)   Đưa repo lên GitHub, tải dữ liệu, pipeline dữ liệu, trainer,
+                 code 4 mô hình + loss + augmentation trên dữ liệu giả
+                 MỐC N7: debug_tiny chạy end-to-end trên MoNuSeg thật;
+                         ảnh sanity batch đúng; tất cả test mô hình/loss xanh
+Tuần 2 (N8-N14)  U-Net đầu tiên, đo thời gian, chốt max_steps; ghép tile,
+                 Dice/IoU; BƯỚC 1 (12 run, 5 tài khoản); watershed, hình vẽ
+                 MỐC N14: chọn xong hàm mất mát (BEST.yaml); báo cáo QC xong
+Tuần 3 (N15-N21) BƯỚC 2 (9 run mới + tái dùng U-Net), watershed AJI/PQ,
+                 mở rộng nếu còn GPU, viết nháp báo cáo phần phương pháp
+                 MỐC N19: bảng so sánh 4 kiến trúc trên validation
+                 MỐC N21: chốt danh sách checkpoint chạy test
+Tuần 4 (N22-N28) Test MỘT LẦN (N22), phân tích lỗi, hình, hoàn thiện báo
+                 cáo (N25), slide (N26), tập thuyết trình (N27), nộp (N28)
+
+
+-------------------------------------------------------------------------------
+PHẦN D. VIỆC CỦA TỪNG THÀNH VIÊN
+-------------------------------------------------------------------------------
+Interface chung — KHÔNG đổi khi chưa báo cả nhóm:
+  Dataset trả dict: image (3,H,W) float, mask (H,W) int64 {0,1,2},
+                    ignore (H,W) bool, id str  [+ inst ở FullImageDataset]
+  Model : forward(x (B,3,H,W)) -> logits (B,3,H,W), không softmax
+  Loss  : loss(logits, target, ignore=None, batch=None) -> scalar
+  Lớp   : 0 nền, 1 lõi nhân, 2 viền nhân
 
 ===============================================================================
 M1 — DỮ LIỆU + FCN
 ===============================================================================
-Tuần 1
-  [ ] Tải MoNuSeg train + test, TNBC; lưu bản gốc lên Google Drive nhóm.
-      Điền link + md5 vào src/nucseg/data/download.py (DATASETS, CHECKSUMS),
-      cài download_dataset(), verify_checksums().
-      Nếu link MoNuSeg hỏng hết tuần 1 -> báo nhóm, chuyển phương án Rủi ro 1
-      (NuInsSeg làm bộ chính).
-Tuần 2
-  [ ] src/nucseg/data/monuseg.py
-        parse_xml_polygons(), polygons_to_instance_mask(), convert_monuseg(),
-        điền ORGAN_BY_TCGA_PREFIX (TCGA prefix -> cơ quan)
-        + tạo tests/fixtures/ một file XML rút gọn 2-3 nhân để test parse
-  [ ] src/nucseg/data/targets.py :: instance_to_sem3()
-        Test nghiệm thu: tests/test_targets.py
-  [ ] src/nucseg/data/splits.py :: make_monuseg_split()
-        24 train / 6 val, phủ nhiều cơ quan, seed 42 -> COMMIT
-        data/splits/monuseg_split.json
-        Test nghiệm thu: tests/test_splits.py (3 test hiện đang SKIP)
-  [ ] src/nucseg/data/dataset.py :: PatchDataset, FullImageDataset
-        (giữ đúng dict trả về — M2 phụ thuộc)
-  [ ] src/nucseg/data/qc.py :: image_stats(), dataset_report()
-        -> điền docs/data_qc_report.md (SẢN PHẨM BÀN GIAO #2), docs/data_card.md
-        Kiểm tra: test có foreground ≈ 21,6 %, ~21.600 nhân train, ~7.000 test
-  [ ] MỐC TUẦN 2 (cùng M2): scripts/sanity_check_batch.py ra ảnh batch đúng
-Tuần 3
-  [ ] src/nucseg/data/tiling.py :: tile_starts(), blend_weights(),
-      sliding_window_predict()
-        Test nghiệm thu: tests/test_tiling.py (gồm kiểm thử "mô hình đồng
-        nhất" ghép lại đúng ảnh gốc — Rủi ro 4)
-  [ ] src/nucseg/data/tnbc.py :: convert_tnbc() + data/splits/tnbc_split.json
-      dạng {"all": [...]} (tùy chọn, cần cho Bước 3)
-Tuần 3-4
-  [ ] src/nucseg/models/fcn.py :: FCN (FCN-8s, skip bằng phép CỘNG, dùng
-      encoder giống U-Net)
-        Test nghiệm thu: tests/test_models.py (fcn)
-Tuần 5-6
-  [ ] Chạy Bước 2: bash scripts/run_step2_arch.sh fcn 0 1 2
-  [ ] Ghi docs/experiment_log.md
-Báo cáo: report/sections/03_data.md, phần FCN trong 02_related_work.md và
-         04_method_models.md, phần tiling trong 06_training_evaluation.md
+TUẦN 1 — nhiều việc nhất, là đường găng của cả nhóm
+  [ ] (hạn N2) Tải MoNuSeg train + test lên Google Drive nhóm; điền link + md5
+      vào src/nucseg/data/download.py (DATASETS, CHECKSUMS).
+      Không tải được trước N2 -> báo nhóm NGAY, M3 chuyển NuInsSeg làm bộ
+      chính (Rủi ro 1).
+  [ ] (hạn N4) src/nucseg/data/monuseg.py: parse_xml_polygons(),
+      polygons_to_instance_mask(), convert_monuseg(), ORGAN_BY_TCGA_PREFIX
+  [ ] (hạn N4) src/nucseg/data/targets.py: instance_to_sem3()
+      Test: tests/test_targets.py
+  [ ] (hạn N4) src/nucseg/data/splits.py: make_monuseg_split()
+      24 train / 6 val, phủ nhiều cơ quan, seed 42
+      -> COMMIT data/splits/monuseg_split.json.   Test: tests/test_splits.py
+  [ ] (hạn N5) src/nucseg/data/dataset.py: PatchDataset, FullImageDataset
+  [ ] (hạn N7) Cùng M2: scripts/sanity_check_batch.py ra ảnh đúng; debug_tiny
+      chạy end-to-end
+  (download_dataset() tự động là tùy chọn — tải tay lên Drive là đủ)
+TUẦN 2
+  [ ] (hạn N10) src/nucseg/models/fcn.py: FCN (FCN-8s, skip bằng phép CỘNG,
+      encoder giống U-Net).   Test: tests/test_models.py (fcn)
+  [ ] (hạn N11) src/nucseg/data/qc.py: image_stats(), dataset_report()
+      -> docs/data_qc_report.md + docs/data_card.md (SẢN PHẨM #2)
+      Đối chiếu: test foreground ≈ 21,6 %, ~21.600 nhân train, ~7.000 test
+  [ ] Chạy phần Bước 1 được giao (PHẦN E)
+TUẦN 3
+  [ ] (hạn N19) Bước 2: bash scripts/run_step2_arch.sh fcn 0 1 2
+  [ ] (hạn N21) Nháp báo cáo: report/sections/03_data.md, phần FCN trong
+      02_related_work.md và 04_method_models.md
+TUẦN 4
+  [ ] Phân tích lỗi theo cơ quan (cùng cả nhóm), sửa báo cáo theo góp ý,
+      slide phần dữ liệu + FCN
 
 ===============================================================================
-M2 — KHUNG HUẤN LUYỆN + U-NET
+M2 — KHUNG HUẤN LUYỆN + U-NET (điều phối kỹ thuật)
 ===============================================================================
-Tuần 1
-  [ ] Người tạo repo trên GitHub (xem Phần C), mời cả nhóm, bật branch
-      protection, điền CODEOWNERS.
-  [ ] Tạo thư mục Google Drive nhóm (docs/colab_guide.md).
-Tuần 2
-  [ ] src/nucseg/engine/trainer.py :: train()
-        (docstring đã liệt kê 7 trách nhiệm: seed, run_dir, config.yaml,
-        run_info.json, vòng lặp theo BƯỚC, AMP, grad clip, val định kỳ,
-        best.pt/last.pt, --resume, early stopping, summary.json)
-        Hỗ trợ cfg.train.init_from (M3 cần để fine-tune).
-  [ ] src/nucseg/engine/evaluator.py :: predict_full_image(), evaluate()
-        (trả per_image có organ để phân tích lỗi theo cơ quan)
-  [ ] src/nucseg/models/unet.py :: UNetEncoder, UNet
-        (U-Net++ và Attention U-Net dùng lại UNetEncoder -> làm SỚM)
-        Test nghiệm thu: tests/test_models.py (unet)
-  [ ] Chạy configs/experiments/debug_tiny.yaml end-to-end
-Tuần 3
-  [ ] src/nucseg/metrics/pixel.py :: dice_score(), iou_score()
-  [ ] src/nucseg/metrics/instance.py :: aggregated_jaccard_index(),
-      panoptic_quality()
-        Test nghiệm thu: tests/test_metrics.py
-        Đối chiếu 1-2 ảnh với code compute_stats của HoVer-Net
-  [ ] MỐC TUẦN 3: U-Net đầu tiên có Dice val; đo thời gian/lần chạy
-      -> điền docs/compute_budget.md, chốt train.max_steps và
-         data.batch_size trong configs/base.yaml (PR, cả nhóm duyệt)
-  [ ] Cảnh báo Rủi ro 3: Dice val U-Net < 0,70 cuối tuần 4 -> kiểm tra dữ
-      liệu (cùng M1) rồi cân nhắc smp_unet_resnet34
-Tuần 5-6
-  [ ] Bước 2: U-Net với BEST (tái dùng run Bước 1 nếu cùng loss)
-  [ ] Tổng hợp: python scripts/aggregate_results.py
-Tuần 7
-  [ ] Điều phối chạy test MỘT LẦN: scripts/run_test_once.py, commit
+TUẦN 1
+  [ ] (hạn N1) Đưa repo lên GitHub, mời cả nhóm, bảo vệ nhánh main, điền
+      CODEOWNERS, thay <org-or-user> (PHẦN F). Tạo thư mục Google Drive nhóm.
+  [ ] (hạn N3) src/nucseg/models/unet.py: UNetEncoder, UNet
+      LÀM SỚM — M3 và M4 dùng lại UNetEncoder.   Test: tests/test_models.py
+  [ ] (hạn N6) src/nucseg/engine/trainer.py: train() (7 trách nhiệm trong
+      docstring; bắt buộc có --resume và summary.json; init_from là tùy chọn)
+  [ ] (hạn N6) src/nucseg/engine/evaluator.py: predict_full_image(),
+      evaluate() (trả per_image có organ). Trước khi M3 xong tiling có thể
+      tạm dự đoán cả ảnh bằng cách pad lên bội số của 32.
+  [ ] (hạn N7) Cùng M1: debug_tiny chạy end-to-end trên dữ liệu thật
+TUẦN 2
+  [ ] (hạn N8) src/nucseg/metrics/pixel.py: dice_score(), iou_score()
+      Test: tests/test_metrics.py (2 test đầu)
+  [ ] (hạn N9) Chạy U-Net đầu tiên; đo thời gian -> docs/compute_budget.md;
+      chốt train.max_steps + data.batch_size trong configs/base.yaml (PR)
+  [ ] (N10) ĐIỂM QUYẾT ĐỊNH: Dice val U-Net hợp lý chưa? (PHẦN B4)
+  [ ] Chạy phần Bước 1 được giao (PHẦN E)
+TUẦN 3
+  [ ] (hạn N19) Bước 2 U-Net (tái dùng run Bước 1 nếu BEST trùng loss đó);
+      python scripts/aggregate_results.py -> results/tables/
+  [ ] (hạn N21) Nháp: 06_training_evaluation.md, phần U-Net, 01_introduction.md
+TUẦN 4
+  [ ] (hạn N22) Chạy scripts/run_test_once.py MỘT LẦN; commit
       results/TEST_SET_LOCK.json + results/tables/test_results*.csv
-Báo cáo: 01_introduction.md (điều phối), phần U-Net, 06_training_evaluation.md
+  [ ] Ghép báo cáo hoàn chỉnh (hạn N25), slide phần pipeline + kết quả
 
 ===============================================================================
-M3 — U-NET++ + PRETRAIN NUINSSEG
+M3 — U-NET++ + GHÉP TILE (+ NuInsSeg nếu cần)
 ===============================================================================
-Tuần 1
-  [ ] Tải NuInsSeg (1,6 GB) lên Drive nhóm; điền download.py (nuinsseg)
-Tuần 2 (song song, dùng dữ liệu giả)
-  [ ] src/nucseg/models/unetpp.py :: UNetPlusPlus (skip dày đặc,
-      deep_supervision tùy chọn; forward trả MỘT tensor)
-        Test nghiệm thu: tests/test_models.py (unetpp + deep supervision)
-        Phụ thuộc: UNetEncoder của M2 (nếu M2 chưa xong, viết tạm rồi đổi sau)
-Tuần 2-3
-  [ ] src/nucseg/data/nuinsseg.py :: convert_nuinsseg()
-        Vùng mơ hồ -> ignore_masks/ (loại khỏi loss)
-  [ ] src/nucseg/data/splits.py :: make_nuinsseg_split()
-        (đồng thời là phương án dự phòng Rủi ro 1: train/val/test theo nguyên
-        ảnh, tách theo cơ quan)
-  [ ] Chạy scripts/data_qc_report.py --dataset nuinsseg -> mục NuInsSeg trong
-      docs/data_qc_report.md
-Tuần 5-6
-  [ ] Bước 2: bash scripts/run_step2_arch.sh unetpp 0 1 2
-Tuần 6-7 (mở rộng)
-  [ ] configs/experiments/step3_extension/pretrain_nuinsseg.yaml ->
-      finetune_monuseg_from_nuinsseg.yaml (chọn LR fine-tune, đổi model/
-      thành mô hình tốt nhất sau Bước 2)
-  [ ] Bảng kết quả pretrain TÁCH RIÊNG (quy tắc dữ liệu ngoài MoNuSeg)
-Báo cáo: phần U-Net++, NuInsSeg trong 03_data.md, kết quả pretrain
+TUẦN 1 (dữ liệu giả, không cần chờ ai)
+  [ ] (hạn N5) src/nucseg/models/unetpp.py: UNetPlusPlus (skip dày đặc,
+      deep_supervision tùy chọn, forward trả MỘT tensor). Dùng UNetEncoder
+      của M2 (có từ N3).   Test: tests/test_models.py (unetpp)
+  [ ] (hạn N7) src/nucseg/data/tiling.py: tile_starts(), blend_weights(),
+      sliding_window_predict()   [NHẬN TỪ M1]
+      Test: tests/test_tiling.py (kiểm thử "mô hình đồng nhất" ghép đúng
+      ảnh gốc — Rủi ro 4)
+  [ ] DỰ PHÒNG: nếu M1 báo không tải được MoNuSeg (N2) -> làm ngay
+      data/nuinsseg.py: convert_nuinsseg() + splits.py: make_nuinsseg_split()
+      để NuInsSeg thành bộ chính.
+TUẦN 2
+  [ ] (hạn N9) Ghép tiling vào evaluator cùng M2; kiểm tra không có đường
+      kẻ ở biên tile trên ảnh dự đoán 1000x1000
+  [ ] Chạy phần Bước 1 được giao (PHẦN E)
+TUẦN 3
+  [ ] (hạn N19) Bước 2: bash scripts/run_step2_arch.sh unetpp 0 1 2
+  [ ] (TÙY CHỌN, chỉ khi Bước 2 xong trước N18 và còn GPU) NuInsSeg
+      pretrain -> fine-tune (configs/experiments/step3_extension/
+      pretrain_nuinsseg.yaml, finetune_monuseg_from_nuinsseg.yaml); kết quả
+      báo cáo TÁCH RIÊNG
+  [ ] (hạn N21) Nháp: phần U-Net++ (02, 04), phần ghép tile (06)
+TUẦN 4
+  [ ] Phân tích lỗi theo kích thước nhân (nhỏ/lớn), slide phần U-Net++
 
 ===============================================================================
-M4 — ATTENTION U-NET + HẬU XỬ LÝ + TRỰC QUAN HÓA
+M4 — ATTENTION U-NET + AJI/PQ + WATERSHED + HÌNH ẢNH
 ===============================================================================
-Tuần 2 (song song, dữ liệu giả)
-  [ ] src/nucseg/models/attention_unet.py :: AttentionGate, AttentionUNet
-        (lưu self.last_attention để vẽ bản đồ attention cho báo cáo)
-        Test nghiệm thu: tests/test_models.py (attention_unet)
-Tuần 3-4
-  [ ] src/nucseg/viz/overlay.py :: overlay_mask(), overlay_contours(),
-      error_map(), side_by_side()  (màu thống nhất đã định trong COLORS)
-  [ ] src/nucseg/viz/plots.py :: plot_training_curves(), plot_results_bar(),
-      plot_per_organ()
-  [ ] Hoàn thiện notebooks/01 (hình QC, cùng M1) và 03 (phân tích kết quả)
-Tuần 4-6
-  [ ] src/nucseg/postprocess/watershed.py :: probs_to_instances()
-        Chỉnh ngưỡng CHỈ trên val, rồi chốt vào configs/base.yaml (postprocess)
-        Test nghiệm thu: tests/test_watershed.py
-  [ ] (tùy chọn) src/nucseg/data/targets.py :: distance_map()
-Tuần 5-6
-  [ ] Bước 2: bash scripts/run_step2_arch.sh attention_unet 0 1 2
-Tuần 6-7 (mở rộng)
-  [ ] best_watershed.yaml: AJI/PQ có/không watershed
-      (python scripts/evaluate.py ... --instance)
-  [ ] best_eval_tnbc.yaml: đánh giá ngoài trên TNBC
-  [ ] scripts/predict.py + notebooks/04_demo.ipynb (sản phẩm #5, tùy chọn)
-  [ ] Ảnh overlay trường hợp tốt VÀ lỗi (sản phẩm #4) -> results/figures/
-Báo cáo: phần Attention U-Net, 08_error_analysis.md (hình), watershed
+TUẦN 1 (dữ liệu giả)
+  [ ] (hạn N5) src/nucseg/models/attention_unet.py: AttentionGate,
+      AttentionUNet (lưu self.last_attention để vẽ).
+      Test: tests/test_models.py (attention_unet)
+  [ ] (hạn N7) src/nucseg/metrics/instance.py: aggregated_jaccard_index(),
+      panoptic_quality()   [NHẬN TỪ M2]
+      Test: tests/test_metrics.py (3 test instance)
+TUẦN 2
+  [ ] (hạn N10) src/nucseg/viz/overlay.py: overlay_mask(), overlay_contours(),
+      error_map(), side_by_side()
+  [ ] (hạn N12) src/nucseg/viz/plots.py: plot_training_curves(),
+      plot_results_bar(), plot_per_organ()
+  [ ] (hạn N14) src/nucseg/postprocess/watershed.py: probs_to_instances();
+      chỉnh ngưỡng trên VAL bằng checkpoint U-Net đầu tiên.
+      Test: tests/test_watershed.py
+  [ ] Chạy phần Bước 1 được giao (PHẦN E)
+TUẦN 3
+  [ ] (hạn N19) Bước 2: bash scripts/run_step2_arch.sh attention_unet 0 1 2
+  [ ] (hạn N20) Mô hình tốt nhất: AJI/PQ có/không watershed
+      (configs/experiments/step3_extension/best_watershed.yaml,
+      python scripts/evaluate.py ... --instance); chốt ngưỡng vào base.yaml
+  [ ] (TÙY CHỌN) data/tnbc.py: convert_tnbc() + đánh giá TNBC
+      (best_eval_tnbc.yaml)   [NHẬN TỪ M1]
+  [ ] (hạn N21) Nháp: phần Attention U-Net, phần watershed
+TUẦN 4
+  [ ] (hạn N24) Ảnh overlay tốt VÀ lỗi (SẢN PHẨM #4), đường học, biểu đồ
+      cột, Dice theo cơ quan -> results/figures/; 08_error_analysis.md
+  [ ] (TÙY CHỌN) scripts/predict.py + notebooks/04_demo.ipynb
+  [ ] Slide phần kết quả hình ảnh
 
 ===============================================================================
-M5 — HÀM MẤT MÁT + AUGMENTATION
+M5 — HÀM MẤT MÁT + AUGMENTATION + ĐIỀU PHỐI BƯỚC 1
 ===============================================================================
-Tuần 2 (song song, dữ liệu giả)
-  [ ] src/nucseg/losses/cross_entropy.py :: CrossEntropyLoss.forward
-  [ ] src/nucseg/losses/dice.py :: DiceLoss.forward
-  [ ] src/nucseg/losses/boundary.py :: signed_distance_map(),
-      BoundaryLoss.forward (quyết định: tính distance map trong Dataset hay
-      trong loss — nếu trong Dataset thì phối hợp M1 thêm khóa "dist_map")
-  [ ] src/nucseg/losses/combo.py :: ComboLoss.current_weight (lịch tăng trọng
-      số boundary)
-        Test nghiệm thu: tests/test_losses.py (tôn trọng ignore mask!)
-Tuần 2-3
-  [ ] src/nucseg/data/augment.py :: hed_jitter(), build_augmentation()
-        (lật, xoay 90, co giãn nhẹ, mờ, nhiễu, HED/HSV; mặt nạ dùng nearest)
-        Test nghiệm thu: tests/test_augment.py
-  [ ] src/nucseg/data/stain.py :: MacenkoNormalizer.fit/transform
-        (tham chiếu CHỈ từ ảnh train)
-Tuần 4
-  [ ] Bước 1: bash scripts/run_step1_loss.sh  (12 run; chia seed cho M1-M4
-      nếu thiếu GPU: bash scripts/run_step1_loss.sh 1)
-  [ ] MỐC TUẦN 4: chọn loss tốt nhất (tiêu chí trong
-      docs/experiment_protocol.md mục 3) -> sửa configs/loss/BEST.yaml,
-      ghi quyết định vào docs/experiment_log.md, báo cả nhóm
-Tuần 6-7 (mở rộng)
-  [ ] best_macenko.yaml: có/không Macenko trên mô hình tốt nhất
-  [ ] (tùy chọn) ablation augment/geometric_only.yaml
-Báo cáo: 05_method_losses_augmentation.md, kết quả Bước 1
+TUẦN 1 (dữ liệu giả)
+  [ ] (hạn N4) src/nucseg/losses/cross_entropy.py, dice.py:
+      CrossEntropyLoss.forward, DiceLoss.forward (tôn trọng ignore mask)
+  [ ] (hạn N6) src/nucseg/losses/boundary.py: signed_distance_map(),
+      BoundaryLoss.forward; combo.py: ComboLoss.current_weight (tăng dần
+      trọng số boundary).   Test: tests/test_losses.py
+      Nếu tính distance map trong Dataset -> báo M1 thêm khóa "dist_map".
+  [ ] (hạn N6) src/nucseg/data/augment.py: hed_jitter(), build_augmentation()
+      (lật, xoay 90, co giãn nhẹ, mờ, nhiễu, HED/HSV; mặt nạ dùng nearest)
+      Test: tests/test_augment.py
+TUẦN 2
+  [ ] (hạn N9) Lập bảng phân công 12 run Bước 1 (PHẦN E) vào
+      docs/compute_budget.md, nhắc mọi người ghi docs/experiment_log.md
+  [ ] (N10-N13) Chạy Bước 1 (phần của mình + theo dõi phần người khác)
+  [ ] (hạn N14) Chọn loss tốt nhất theo docs/experiment_protocol.md mục 3
+      -> sửa configs/loss/BEST.yaml, ghi quyết định, báo cả nhóm
+TUẦN 3
+  [ ] (TÙY CHỌN, ưu tiên 2) src/nucseg/data/stain.py: MacenkoNormalizer;
+      chạy best_macenko.yaml (tham chiếu CHỈ từ ảnh train)
+  [ ] Hỗ trợ chạy Bước 2 nếu ai thiếu GPU
+  [ ] (hạn N21) Nháp: 05_method_losses_augmentation.md + kết quả Bước 1
+TUẦN 4
+  [ ] Slide phần hàm mất mát; review chéo toàn bộ báo cáo (hạn N25)
 
 ===============================================================================
 CẢ NHÓM
 ===============================================================================
-  [ ] Họp tuần: biên bản docs/meeting_notes/weekNN.md (từ TEMPLATE.md)
-  [ ] Mỗi PR >= 1 người review; mỗi run chính thức ghi docs/experiment_log.md
-  [ ] Tuần 5: kiểm tra mốc — chưa có U-Net ổn định -> chốt MỨC TỐI THIỂU
-  [ ] Tuần 7: chốt danh sách checkpoint -> chạy test MỘT LẦN
-  [ ] Phân tích lỗi theo cơ quan, nhân nhỏ/lớn (dùng per_image của evaluate)
-  [ ] Tuần 8: ghép báo cáo (report/), làm slide (slides/), tập thuyết trình
+  [ ] Họp ngắn 2 lần/tuần (gợi ý N1, N4, N8, N11, N15, N18, N22, N25);
+      biên bản docs/meeting_notes/ (từ TEMPLATE.md)
+  [ ] Mỗi PR >= 1 người review TRONG 24 GIỜ (không để nghẽn)
+  [ ] Mỗi run chính thức ghi docs/experiment_log.md
+  [ ] N21: chốt danh sách checkpoint chạy test (ghi vào experiment_log.md)
+  [ ] N22-N24: phân tích lỗi theo cơ quan, nhân nhỏ/lớn (per_image)
+  [ ] N25 báo cáo hoàn chỉnh, N26 slide, N27 tập thuyết trình, N28 nộp
   [ ] Ghi số tham số mỗi mô hình (python scripts/count_params.py) vào bảng
 
 
 -------------------------------------------------------------------------------
-PHẦN C. VIỆC CẦN LÀM NGAY KHI ĐƯA LÊN GITHUB (người tạo repo, ~15 phút)
+PHẦN E. PHÂN BỔ RUN TRÊN 5 TÀI KHOẢN COLAB
 -------------------------------------------------------------------------------
-  [ ] Tạo repo trống trên GitHub tên NucSeg-HE (Private khuyến nghị; KHÔNG
-      tick "Add README/.gitignore/license" vì repo đã có).
-  [ ] Đẩy code lên (repo local đã `git init` và có commit đầu tiên):
-        git remote add origin https://github.com/<user-hoac-org>/NucSeg-HE.git
-        git push -u origin main
-  [ ] Settings -> Collaborators: mời M1-M5.
-  [ ] Settings -> Branches: bảo vệ `main` (require PR, 1 approval, CI pass).
-  [ ] Sửa .github/CODEOWNERS: thay @Mx_github bằng username thật, bỏ dấu #.
-  [ ] Thay `<org-or-user>` trong README.md, docs/colab_guide.md,
-      docs/git_workflow.md, notebooks/*.ipynb bằng tài khoản thật.
-  [ ] Tạo Issues cho từng đầu việc ở Phần B (dùng template "Công việc"),
-      gắn nhãn M1..M5, tạo Milestones "Tuần 1" ... "Tuần 8".
-  [ ] (tùy chọn) GitHub Projects dạng bảng Kanban gắn các Issue trên.
-  [ ] Mỗi thành viên: clone, `pip install -e ".[dev]"`, `pre-commit install`,
-      `pytest -rs` để thấy danh sách TODO của mình.
+Bước 1 (N10-N13) — 4 loss x 3 seed = 12 run, U-Net
+  M1: unet_ce seed 0,1           M2: unet_dice seed 0,1
+  M3: unet_ce_dice seed 0,1      M4: unet_ce_dice_boundary seed 0,1
+  M5: seed 2 của cả 4 loss
+  Lệnh: python scripts/train.py --config configs/experiments/step1_loss/<x>.yaml --seeds <k>
+
+Bước 2 (N15-N19) — mỗi người chạy mô hình của mình, 3 seed
+  M1: fcn   M2: unet (tái dùng nếu được)   M3: unetpp   M4: attention_unet
+  M5: dự phòng — nhận seed của người bị hết GPU
+  Lệnh: bash scripts/run_step2_arch.sh <model> 0 1 2
+
+Hết hạn mức: chuyển Kaggle -> giảm còn 2 seed -> resume bằng --resume
+outputs/<exp>/seed<k>/checkpoints/last.pt
 
 
 -------------------------------------------------------------------------------
-PHẦN D. CÁC GIÁ TRỊ TẠM THỜI CẦN CHỐT (đang để mặc định hợp lý)
+PHẦN F. VIỆC KHI ĐƯA LÊN GITHUB (M2, ngày N1, ~15 phút)
 -------------------------------------------------------------------------------
-  configs/base.yaml
-    train.max_steps = 20000      -> M2 chốt sau đo thời gian tuần 3
-    data.batch_size = 8          -> theo VRAM GPU Colab
-    data.boundary_width = 2 px   -> M1 xem ảnh rồi chốt
-    train.optimizer.lr = 1e-3, AdamW, cosine, warmup 500
-    inference: tile 256, overlap 64, trộn Gaussian
-    postprocess.* ngưỡng 0.5     -> M4 chỉnh trên val
-  configs/loss/BEST.yaml         -> tạm = CE + Dice, M5 cập nhật tuần 4
-  configs/experiments/step3_extension/*.yaml dùng model/unet.yaml tạm thời
-                                 -> đổi thành mô hình tốt nhất sau Bước 2
-  Seed split MoNuSeg = 42, seed huấn luyện = 0, 1, 2
-  Giấy phép code = MIT (nhóm có thể đổi)
+  [ ] Tạo repo trống NucSeg-HI (Private; KHÔNG tick README/.gitignore/license)
+  [ ] git remote add origin https://github.com/<user-hoac-org>/NucSeg-HI.git
+      git push -u origin main
+  [ ] Mời M1-M5 (Settings -> Collaborators); bảo vệ main (PR + 1 approval + CI)
+  [ ] .github/CODEOWNERS: thay @Mx_github bằng username thật, bỏ dấu #
+      (lưu ý PHẦN B2: tiling.py -> M3; metrics/instance.py, tnbc.py -> M4)
+  [ ] Thay <org-or-user> trong README.md, docs/colab_guide.md,
+      docs/git_workflow.md, notebooks/*.ipynb
+  [ ] Tạo Issue cho từng việc ở PHẦN D, milestone "Tuần 1" ... "Tuần 4"
+  [ ] Mỗi thành viên: clone, pip install -e ".[dev]", pre-commit install,
+      pytest -rs
+
+
+-------------------------------------------------------------------------------
+PHẦN G. GIÁ TRỊ TẠM THỜI CẦN CHỐT
+-------------------------------------------------------------------------------
+  train.max_steps = 20000 (sẽ giảm)   -> M2, hạn N9
+  data.batch_size = 8                  -> M2, hạn N9
+  data.boundary_width = 2 px           -> M1, hạn N4
+  postprocess.* ngưỡng 0.5             -> M4, hạn N20 (chỉnh trên val)
+  configs/loss/BEST.yaml = CE + Dice   -> M5, hạn N14
+  step3_extension/*.yaml dùng U-Net tạm -> đổi sang mô hình tốt nhất, N19
+  Seed split = 42; seed huấn luyện = 0, 1, 2; giấy phép code = MIT
 ===============================================================================

@@ -6,7 +6,7 @@ TÊN ĐỀ TÀI
   Phân đoạn nhân tế bào trong ảnh mô bệnh học nhuộm H&E bằng học sâu:
   So sánh FCN, U-Net, U-Net++, Attention U-Net và các hàm mất mát
 
-TÊN NGẮN: NucSeg-HE
+TÊN NGẮN: NucSeg-HI
 NHÓM: 5 thành viên (M1 - M5)
 PHIÊN BẢN: 27/11/2026
 

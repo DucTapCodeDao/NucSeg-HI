@@ -1,5 +1,5 @@
 # =====================================================================
-# NucSeg-HE .gitignore
+# NucSeg-HI .gitignore
 # Quy tắc: KHÔNG commit dữ liệu ảnh, checkpoint, log lớn.
 # Dữ liệu và checkpoint lưu trên Google Drive chung của nhóm.
 # =====================================================================

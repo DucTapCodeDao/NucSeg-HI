@@ -1,12 +1,14 @@
-# NucSeg-HE
+# NucSeg-HI
 
 **Phân đoạn nhân tế bào trong ảnh mô bệnh học nhuộm H&E bằng học sâu:
 so sánh FCN, U-Net, U-Net++, Attention U-Net và các hàm mất mát.**
 
 Đồ án môn Nhập môn Học sâu, nhóm 5 thành viên (M1–M5). Kế hoạch đầy đủ:
 [docs/KE_HOACH_DU_AN_PHAN_DOAN_NHAN_TE_BAO.txt](docs/KE_HOACH_DU_AN_PHAN_DOAN_NHAN_TE_BAO.txt).
-Tiến độ thiết lập repo và việc còn lại của từng người:
-[SETUP_STATUS_AND_TODO.txt](SETUP_STATUS_AND_TODO.txt).
+Tiến độ thiết lập repo và kế hoạch 4 tuần: [SETUP_STATUS_AND_TODO.txt](SETUP_STATUS_AND_TODO.txt).
+Checklist công việc: [CHECKLIST.md](CHECKLIST.md) · Sổ tay thành viên:
+[docs/HUONG_DAN_THANH_VIEN.md](docs/HUONG_DAN_THANH_VIEN.md) · Git/GitHub:
+[docs/HUONG_DAN_GITHUB.md](docs/HUONG_DAN_GITHUB.md).
 
 ---
 
@@ -22,7 +24,7 @@ Tiến độ thiết lập repo và việc còn lại của từng người:
 ## 2. Cấu trúc repo
 
 ```
-NucSeg-HE/
+NucSeg-HI/
 ├── configs/                     # MỌI thí nghiệm = 1 file YAML (kế thừa qua _base_)
 │   ├── base.yaml                #   cấu hình chung — quy tắc so sánh công bằng
 │   ├── data/  model/  loss/  augment/
@@ -57,7 +59,7 @@ NucSeg-HE/
 `notebooks/00_colab_quickstart.ipynb`:
 
 ```bash
-!git clone https://github.com/<org-or-user>/NucSeg-HE.git && cd NucSeg-HE
+!git clone https://github.com/<org-or-user>/NucSeg-HI.git && cd NucSeg-HI
 !bash scripts/colab_setup.sh          # cài package + symlink data/outputs sang Google Drive
 ```
 
@@ -117,8 +119,8 @@ Ghi đè tham số không cần sửa file: `--set train.max_steps=500 data.batc
 | **M4** | Watershed, AJI/PQ, overlay, hình báo cáo, demo | Attention U-Net |
 | **M5** | Hàm mất mát, augmentation, Macenko, chạy Bước 1 | — |
 
-Chi tiết từng file / hàm: [SETUP_STATUS_AND_TODO.txt](SETUP_STATUS_AND_TODO.txt) và
-`.github/CODEOWNERS`.
+Chi tiết từng việc: [CHECKLIST.md](CHECKLIST.md), cách làm:
+[docs/HUONG_DAN_THANH_VIEN.md](docs/HUONG_DAN_THANH_VIEN.md).
 
 ## 7. Giấy phép
 

@@ -1,6 +1,6 @@
 """Overlapping-tile inference with weighted blending (plan Mục 4.2, Rủi ro 4).
 
-OWNER: M1
+OWNER: M3 (moved from M1, 4-week plan)
 STATUS: TODO
 
 A 1000x1000 image is covered by ``tile_size`` tiles with ``overlap`` px overlap.
@@ -27,9 +27,9 @@ def tile_starts(length: int, tile: int, overlap: int) -> list[int]:
     The last tile is aligned to the end (start = length - tile) so nothing is
     left uncovered; if length < tile return [0] (caller pads).
 
-    TODO(M1). Example: tile_starts(1000, 256, 64) -> [0, 192, 384, 576, 744]
+    TODO(M3). Example: tile_starts(1000, 256, 64) -> [0, 192, 384, 576, 744]
     """
-    raise todo("M1", "tile_starts")
+    raise todo("M3", "tile_starts")
 
 
 def blend_weights(tile: int, mode: str = "gaussian", sigma_scale: float = 0.125) -> np.ndarray:
@@ -38,9 +38,9 @@ def blend_weights(tile: int, mode: str = "gaussian", sigma_scale: float = 0.125)
     mode="gaussian": centred Gaussian with sigma = tile * sigma_scale (as in nnU-Net)
     mode="uniform" : all ones (plain averaging)
 
-    TODO(M1)
+    TODO(M3)
     """
-    raise todo("M1", "blend_weights")
+    raise todo("M3", "blend_weights")
 
 
 def sliding_window_predict(predict_fn: Callable, image, tile: int = 256, overlap: int = 64,
@@ -54,7 +54,7 @@ def sliding_window_predict(predict_fn: Callable, image, tile: int = 256, overlap
     Returns:
         (C_out, H, W) tensor of blended predictions
 
-    TODO(M1): pad if H or W < tile, batch the tiles, accumulate
+    TODO(M3): pad if H or W < tile, batch the tiles, accumulate
     ``out * w`` and ``w``, divide, crop padding away.
     """
-    raise todo("M1", "sliding_window_predict")
+    raise todo("M3", "sliding_window_predict")

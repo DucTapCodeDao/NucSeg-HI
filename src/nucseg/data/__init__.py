@@ -1,5 +1,5 @@
 """Data pipeline: download -> convert -> targets -> splits -> datasets -> tiling.
 
-Owners: M1 (MoNuSeg, TNBC, targets, splits, datasets, tiling, QC),
-M3 (NuInsSeg), M5 (augmentation, stain normalisation).
+Owners (4-week plan): M1 (MoNuSeg, targets, splits, datasets, QC),
+M3 (tiling, NuInsSeg), M4 (TNBC), M5 (augmentation, stain normalisation).
 """

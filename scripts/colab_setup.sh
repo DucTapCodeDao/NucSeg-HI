@@ -2,7 +2,7 @@
 # Chạy trong cell Colab đầu tiên:   !bash scripts/colab_setup.sh
 # Giả định Drive đã mount ở /content/drive (from google.colab import drive; drive.mount(...))
 set -euo pipefail
-DRIVE_ROOT=${DRIVE_ROOT:-/content/drive/MyDrive/NucSeg-HE}   # thư mục chung của nhóm (shortcut)
+DRIVE_ROOT=${DRIVE_ROOT:-/content/drive/MyDrive/NucSeg-HI}   # thư mục chung của nhóm (shortcut)
 pip install -q -e ".[smp,aug,stain]"
 mkdir -p "$DRIVE_ROOT/data/processed" "$DRIVE_ROOT/outputs"
 # data/processed và outputs trỏ thẳng vào Drive -> checkpoint không mất khi bị ngắt phiên

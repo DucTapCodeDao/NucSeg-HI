@@ -1,12 +1,14 @@
 # Quy trình làm việc nhóm
 
+Hướng dẫn chi tiết từng bước (đẩy repo, nhánh, PR, xung đột): [docs/HUONG_DAN_GITHUB.md](docs/HUONG_DAN_GITHUB.md).
+
 ## Nhánh (branch)
 
 - `main`: luôn chạy được, được bảo vệ (không push thẳng, cần PR + 1 review + CI xanh).
-- Nhánh làm việc: `<thành-viên>/<loại>/<mô-tả-ngắn>`, ví dụ:
-  - `m1/feat/xml-to-mask`
-  - `m2/feat/trainer`
-  - `m5/exp/step1-loss`
+- Nhánh làm việc: `<thành-viên>/<loại>/<mã-việc>-<mô-tả-ngắn>` (mã việc trong `CHECKLIST.md`), ví dụ:
+  - `m1/feat/M1-03-parse-xml`
+  - `m2/feat/M2-07-trainer`
+  - `m5/exp/M5-08-chon-loss`
   - `m4/fix/watershed-threshold`
 - Loại: `feat` (tính năng), `fix` (sửa lỗi), `exp` (config/kết quả thí nghiệm),
   `docs`, `refactor`, `test`.
@@ -27,7 +29,8 @@ exp(step1): kết quả CE+Dice seed 0-2
 2. Điền đủ template PR (mục tiêu, cách kiểm tra, test liên quan).
 3. Gắn reviewer theo `.github/CODEOWNERS` (tự động) + ít nhất 1 người khác.
 4. PR nhỏ (< ~400 dòng) để review nhanh. Squash merge.
-5. Khi cài xong một hàm: **xóa dòng `raise todo(...)`** → test tương ứng sẽ tự chạy thay vì skip.
+5. Đánh dấu `[x]` mã việc trong `CHECKLIST.md` ngay trong PR đó (quy tắc ở đầu file checklist).
+6. Khi cài xong một hàm: **xóa dòng `raise todo(...)`** → test tương ứng sẽ tự chạy thay vì skip.
 
 ## Quy ước code
 

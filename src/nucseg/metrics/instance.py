@@ -1,4 +1,4 @@
-"""Object-level metrics on instance maps (0 = background, 1..N = objects). OWNER: M2.
+"""Object-level metrics on instance maps (0 = background, 1..N = objects). OWNER: M4 (moved from M2, 4-week plan).
 
 STATUS: TODO
 
@@ -24,11 +24,11 @@ from nucseg.utils.notimpl import todo
 
 
 def aggregated_jaccard_index(pred_inst: np.ndarray, gt_inst: np.ndarray) -> float:
-    """TODO(M2). Relabel inputs to consecutive ids first (skimage.segmentation.relabel_sequential)."""
-    raise todo("M2", "aggregated_jaccard_index")
+    """TODO(M4). Relabel inputs to consecutive ids first (skimage.segmentation.relabel_sequential)."""
+    raise todo("M4", "aggregated_jaccard_index")
 
 
 def panoptic_quality(pred_inst: np.ndarray, gt_inst: np.ndarray,
                      iou_threshold: float = 0.5) -> dict[str, float]:
-    """Return {"pq": ..., "dq": ..., "sq": ..., "tp": ..., "fp": ..., "fn": ...}. TODO(M2)."""
-    raise todo("M2", "panoptic_quality")
+    """Return {"pq": ..., "dq": ..., "sq": ..., "tp": ..., "fp": ..., "fn": ...}. TODO(M4)."""
+    raise todo("M4", "panoptic_quality")

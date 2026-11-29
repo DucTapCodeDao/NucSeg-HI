@@ -3,7 +3,7 @@
 # KHÔNG sửa file này cho riêng một mô hình. Muốn thay đổi -> mở PR, cả nhóm đồng ý.
 # Các giá trị đánh dấu TBD sẽ chốt sau lần chạy U-Net đầu tiên (tuần 3).
 # =====================================================================
-project: NucSeg-HE
+project: NucSeg-HI
 seed: 0                      # ghi đè bằng --seed hoặc --set seed=1
 seeds: [0, 1, 2]             # 3 seed / cấu hình (Mục 2)
 
@@ -62,4 +62,4 @@ eval:
 
 logging:
   wandb: false
-  wandb_project: nucseg-he
+  wandb_project: nucseg-hi
