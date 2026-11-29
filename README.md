@@ -59,7 +59,7 @@ NucSeg-HI/
 `notebooks/00_colab_quickstart.ipynb`:
 
 ```bash
-!git clone https://github.com/<org-or-user>/NucSeg-HI.git && cd NucSeg-HI
+!git clone https://github.com/DucTapCodeDao/NucSeg-HI.git && cd NucSeg-HI
 !bash scripts/colab_setup.sh          # cài package + symlink data/outputs sang Google Drive
 ```
 

@@ -63,7 +63,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M2-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M2 | N1 | [ ] |
 | M2-01 | Đưa repo lên GitHub | Tạo repo trống, `git push -u origin main` (theo `docs/HUONG_DAN_GITHUB.md` phần 3) | M2 | N1 | [ ] |
 | M2-02 | Mời thành viên + bảo vệ main | Mời M1–M5; bật quy tắc bảo vệ nhánh `main` (PR + 1 approval + CI) | M2 | N1 | [ ] |
-| M2-03 | CODEOWNERS + tên tài khoản | Điền username thật vào `.github/CODEOWNERS`; thay `<org-or-user>` trong README, docs, notebooks | M2 | N1 | [ ] |
+| M2-03 | CODEOWNERS + tên tài khoản | Điền username thật vào `.github/CODEOWNERS`; thay `DucTapCodeDao` trong README, docs, notebooks | M2 | N1 | [ ] |
 | M2-04 | Google Drive nhóm | Tạo thư mục `NucSeg-HI` trên Drive, chia quyền Editor cho cả nhóm | M2 | N1 | [ ] |
 | M2-05 | Issues + milestones | (TÙY CHỌN) Tạo Issue cho từng mã việc, milestone "Tuần 1" … "Tuần 4" | M2 | N2 | [ ] |
 | M2-06 | Mô hình U-Net | Cài `UNetEncoder`, `UNet` trong `src/nucseg/models/unet.py`; merge sớm vì M3, M4 dùng lại encoder. Test: `tests/test_models.py` | M2 | N3 | [ ] |

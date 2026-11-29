@@ -152,7 +152,7 @@ M2 — KHUNG HUẤN LUYỆN + U-NET (điều phối kỹ thuật)
 ===============================================================================
 TUẦN 1
   [ ] (hạn N1) Đưa repo lên GitHub, mời cả nhóm, bảo vệ nhánh main, điền
-      CODEOWNERS, thay <org-or-user> (PHẦN F). Tạo thư mục Google Drive nhóm.
+      CODEOWNERS, thay DucTapCodeDao (PHẦN F). Tạo thư mục Google Drive nhóm.
   [ ] (hạn N3) src/nucseg/models/unet.py: UNetEncoder, UNet
       LÀM SỚM — M3 và M4 dùng lại UNetEncoder.   Test: tests/test_models.py
   [ ] (hạn N6) src/nucseg/engine/trainer.py: train() (7 trách nhiệm trong
@@ -305,7 +305,7 @@ PHẦN F. VIỆC KHI ĐƯA LÊN GITHUB (M2, ngày N1, ~15 phút)
   [ ] Mời M1-M5 (Settings -> Collaborators); bảo vệ main (PR + 1 approval + CI)
   [ ] .github/CODEOWNERS: thay @Mx_github bằng username thật, bỏ dấu #
       (lưu ý PHẦN B2: tiling.py -> M3; metrics/instance.py, tnbc.py -> M4)
-  [ ] Thay <org-or-user> trong README.md, docs/colab_guide.md,
+  [ ] Thay DucTapCodeDao trong README.md, docs/colab_guide.md,
       docs/git_workflow.md, notebooks/*.ipynb
   [ ] Tạo Issue cho từng việc ở PHẦN D, milestone "Tuần 1" ... "Tuần 4"
   [ ] Mỗi thành viên: clone, pip install -e ".[dev]", pre-commit install,

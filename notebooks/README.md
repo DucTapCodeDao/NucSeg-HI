@@ -9,4 +9,4 @@
 | 04_demo | Demo tải ảnh lên → mặt nạ tô màu | M4 |
 
 Quy tắc: logic dùng lại phải nằm trong `src/nucseg/`; notebook chỉ gọi hàm. Output bị xóa khi commit
-(nbstripout). Thay `<org-or-user>` trong cell clone bằng tài khoản GitHub thật của nhóm.
+(nbstripout). Thay `DucTapCodeDao` trong cell clone bằng tài khoản GitHub thật của nhóm.

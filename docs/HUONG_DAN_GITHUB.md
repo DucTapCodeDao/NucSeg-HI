@@ -86,9 +86,9 @@ git commit -m "docs: kế hoạch 4 tuần, checklist, hướng dẫn thành vi�
 Trước khi commit, đọc lại danh sách trong `git status`: **không được có** file trong `data/raw/`,
 `data/processed/`, `outputs/`, hay file `.pt`, `.pth`, `.tif`, `.zip`.
 
-**3.2. Thay `<org-or-user>` bằng tài khoản thật** (nên làm trước khi đẩy để link trong tài liệu đúng)
+**3.2. Thay `DucTapCodeDao` bằng tài khoản thật** (nên làm trước khi đẩy để link trong tài liệu đúng)
 
-Các file có chữ `<org-or-user>`: `README.md`, `docs/colab_guide.md`, `docs/HUONG_DAN_THANH_VIEN.md`,
+Các file có chữ `DucTapCodeDao`: `README.md`, `docs/colab_guide.md`, `docs/HUONG_DAN_THANH_VIEN.md`,
 `docs/HUONG_DAN_GITHUB.md`, `notebooks/*.ipynb`. Tìm trong VS Code bằng `Ctrl+Shift+H`
 (tìm và thay trong toàn thư mục), rồi commit:
 

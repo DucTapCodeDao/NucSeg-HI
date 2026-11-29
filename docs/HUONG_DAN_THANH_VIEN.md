@@ -21,7 +21,7 @@ Thao tác Git/GitHub: [HUONG_DAN_GITHUB.md](HUONG_DAN_GITHUB.md).
 ### 0.1. Cài đặt lần đầu (việc `Mx-00`)
 
 ```powershell
-git clone https://github.com/<org-or-user>/NucSeg-HI.git
+git clone https://github.com/DucTapCodeDao/NucSeg-HI.git
 cd NucSeg-HI
 python -m venv .venv
 .venv\Scripts\activate
@@ -196,7 +196,7 @@ nhận xét, và trích dẫn (khóa BibTeX trong `report/references.bib`).
 
 **Bước 1 — Quản trị repo (M2-01 → M2-05, hạn N1–N2)**
 Làm theo [HUONG_DAN_GITHUB.md](HUONG_DAN_GITHUB.md) phần 2–5: tạo repo, push, mời thành viên, bảo vệ
-`main`, điền `.github/CODEOWNERS`, thay `<org-or-user>`, tạo thư mục Drive nhóm (theo
+`main`, điền `.github/CODEOWNERS`, thay `DucTapCodeDao`, tạo thư mục Drive nhóm (theo
 [colab_guide.md](colab_guide.md)).
 
 **Bước 2 — U-Net (M2-06, hạn N3)** — làm trước tiên vì M3, M4 cần encoder.

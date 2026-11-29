@@ -12,7 +12,7 @@
 3. Notebook: mở `notebooks/00_colab_quickstart.ipynb` (Runtime → GPU T4).
    ```python
    from google.colab import drive; drive.mount('/content/drive')
-   !git clone https://github.com/<org-or-user>/NucSeg-HI.git
+   !git clone https://github.com/DucTapCodeDao/NucSeg-HI.git
    %cd NucSeg-HI
    !bash scripts/colab_setup.sh
    ```
