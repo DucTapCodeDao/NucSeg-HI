@@ -1,0 +1,43 @@
+<Annotations MicronsPerPixel="0.252000">
+	<Annotation Id="1" Name="" ReadOnly="0" NameReadOnly="0" LineColorReadOnly="0" Incremental="0" Type="4" LineColor="65280" Visible="1" Selected="1" MarkupImagePath="" MacroName="">
+		<Attributes>
+			<Attribute Name="Description" Id="0" Value=""/>
+		</Attributes>
+		<Regions>
+			<Region Id="1" Type="0" NegativeROA="0">
+				<Attributes/>
+				<Vertices>
+					<Vertex X="4" Y="2"/>
+					<Vertex X="16" Y="2"/>
+					<Vertex X="16" Y="8"/>
+					<Vertex X="4" Y="8"/>
+				</Vertices>
+			</Region>
+			<Region Id="2" Type="0" NegativeROA="0">
+				<Attributes/>
+				<Vertices>
+					<Vertex X="12" Y="5"/>
+					<Vertex X="22" Y="5"/>
+					<Vertex X="22" Y="15"/>
+					<Vertex X="12" Y="15"/>
+				</Vertices>
+			</Region>
+			<Region Id="3" Type="0" NegativeROA="1">
+				<Attributes/>
+				<Vertices>
+					<Vertex X="24" Y="20"/>
+					<Vertex X="30" Y="20"/>
+					<Vertex X="30" Y="26"/>
+					<Vertex X="24" Y="26"/>
+				</Vertices>
+			</Region>
+			<Region Id="4" Type="0" NegativeROA="0">
+				<Attributes/>
+				<Vertices>
+					<Vertex X="1" Y="1"/>
+					<Vertex X="2" Y="2"/>
+				</Vertices>
+			</Region>
+		</Regions>
+	</Annotation>
+</Annotations>

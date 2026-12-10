@@ -1,7 +1,7 @@
 """Training targets derived from instance masks.
 
 OWNER: M1
-STATUS: TODO (``sem3_to_binary`` implemented)
+STATUS: ``instance_to_sem3`` and ``sem3_to_binary`` implemented (M1-06); ``distance_map`` TODO(M4).
 
 The network predicts 3 classes per pixel (plan Mục 2):
     0 = background, 1 = nucleus interior, 2 = nucleus boundary
@@ -12,6 +12,8 @@ The boundary class is what lets watershed (M4) split touching nuclei.
 from __future__ import annotations
 
 import numpy as np
+from skimage.morphology import dilation, disk
+from skimage.segmentation import find_boundaries
 
 from nucseg.utils.notimpl import todo
 
@@ -25,12 +27,25 @@ def instance_to_sem3(inst: np.ndarray, boundary_width: int = 2) -> np.ndarray:
     Every pixel of nucleus i that lies within ``boundary_width`` px of a pixel
     NOT belonging to i (background OR another nucleus) becomes BOUNDARY, the
     rest of the nucleus becomes INTERIOR.
-
-    TODO(M1): e.g. ``skimage.segmentation.find_boundaries(inst, mode="inner")``
-    + dilation restricted to the nucleus, or per-instance erosion.
-    Must satisfy tests/test_targets.py (touching nuclei get a boundary between them).
     """
-    raise todo("M1", "instance_to_sem3")
+    if boundary_width < 0:
+        raise ValueError(f"boundary_width must be >= 0, got {boundary_width}")
+
+    inst_arr = np.asarray(inst)
+    sem = np.zeros(inst_arr.shape, dtype=np.uint8)
+    fg = inst_arr > 0
+    if not np.any(fg):
+        return sem
+
+    sem[fg] = INTERIOR
+    if boundary_width == 0:
+        return sem
+
+    boundary = find_boundaries(inst_arr, connectivity=1, mode="inner") & fg
+    if boundary_width > 1:
+        boundary = dilation(boundary, footprint=disk(boundary_width - 1)) & fg
+    sem[boundary] = BOUNDARY
+    return sem
 
 
 def sem3_to_binary(sem3: np.ndarray) -> np.ndarray:
