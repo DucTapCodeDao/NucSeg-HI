@@ -44,8 +44,8 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M1-05 | Chuyển đổi MoNuSeg | Cài `convert_monuseg()`, điền `ORGAN_BY_TCGA_PREFIX`, sinh `data/processed/monuseg/` + `meta.csv` | M1 | N4 | [ ] |
 | M1-06 | Nhãn 3 lớp | Cài `instance_to_sem3()` trong `src/nucseg/data/targets.py`; chốt `boundary_width`. Test: `tests/test_targets.py` | M1 | N4 | [ ] |
 | M1-07 | Chia split | Cài `make_monuseg_split()` (24 train / 6 val, phủ nhiều cơ quan, seed 42); commit `data/splits/monuseg_split.json`. Test: `tests/test_splits.py` | M1 | N4 | [ ] |
-| M1-08 | PatchDataset | Cài `PatchDataset` trong `src/nucseg/data/dataset.py` (crop ngẫu nhiên 256, trả đúng dict chung) | M1 | N5 | [ ] |
-| M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [ ] |
+| M1-08 | PatchDataset | Cài `PatchDataset` trong `src/nucseg/data/dataset.py` (crop ngẫu nhiên 256, trả đúng dict chung) | M1 | N5 | [x] |
+| M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [x] |
 | M1-10 | Kiểm tra batch | Chạy `scripts/sanity_check_batch.py`, xác nhận ảnh và mặt nạ khớp; đưa hình vào PR | M1 | N7 | [ ] |
 | M1-11 | Mô hình FCN | Cài `FCN` trong `src/nucseg/models/fcn.py` (FCN-8s, skip bằng phép cộng, encoder giống U-Net). Test: `tests/test_models.py` | M1 | N10 | [ ] |
 | M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [ ] |
