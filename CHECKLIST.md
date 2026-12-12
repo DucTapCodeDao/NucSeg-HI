@@ -48,8 +48,8 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [x] |
 | M1-10 | Kiểm tra batch | Chạy `scripts/sanity_check_batch.py`, xác nhận ảnh và mặt nạ khớp; đưa hình vào PR | M1 | N7 | [ ] |
 | M1-11 | Mô hình FCN | Cài `FCN` trong `src/nucseg/models/fcn.py` (FCN-8s, skip bằng phép cộng, encoder giống U-Net). Test: `tests/test_models.py` | M1 | N10 | [ ] |
-| M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [ ] |
-| M1-13 | Báo cáo kiểm tra dữ liệu | Điền `docs/data_qc_report.md` (sản phẩm #2) và bảng cơ quan trong `docs/data_card.md` | M1 | N11 | [ ] |
+| M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [x] |
+| M1-13 | Báo cáo kiểm tra dữ liệu | Điền `docs/data_qc_report.md` (sản phẩm #2) và bảng cơ quan trong `docs/data_card.md` | M1 | N11 | [x] |
 | M1-14 | Chạy Bước 1 | Chạy `unet_ce` seed 0 và 1; ghi `docs/experiment_log.md` | M1 | N13 | [ ] |
 | M1-15 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh fcn 0 1 2`; ghi `docs/experiment_log.md` | M1 | N19 | [ ] |
 | M1-16 | Nháp báo cáo | Viết `report/sections/03_data.md` và phần FCN trong `02_related_work.md`, `04_method_models.md` | M1 | N21 | [ ] |
