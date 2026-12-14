@@ -103,10 +103,10 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 
 | STT | Công việc | Mô tả | Phụ trách | Hạn | Xong |
 |---|---|---|---|---|---|
-| M4-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M4 | N2 | [ ] |
+| M4-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M4 | N2 | [x] |
 | M4-01 | Mô hình Attention U-Net | Cài `AttentionGate`, `AttentionUNet` trong `src/nucseg/models/attention_unet.py` (lưu `last_attention`). Test: `tests/test_models.py` | M4 | N5 | [ ] |
-| M4-02 | Chỉ số AJI | Cài `aggregated_jaccard_index()` trong `src/nucseg/metrics/instance.py`. Test: `tests/test_metrics.py` | M4 | N7 | [ ] |
-| M4-03 | Chỉ số PQ | Cài `panoptic_quality()` (trả pq, dq, sq, tp, fp, fn); đối chiếu với code HoVer-Net trên 1–2 ảnh | M4 | N7 | [ ] |
+| M4-02 | Chỉ số AJI | Cài `aggregated_jaccard_index()` trong `src/nucseg/metrics/instance.py`. Test: `tests/test_metrics.py` | M4 | N7 | [x] |
+| M4-03 | Chỉ số PQ | Cài `panoptic_quality()` (trả pq, dq, sq, tp, fp, fn); đối chiếu với code HoVer-Net trên 1–2 ảnh | M4 | N7 | [x] |
 | M4-04 | Ảnh overlay | Cài `overlay_mask()`, `overlay_contours()`, `error_map()`, `side_by_side()` trong `src/nucseg/viz/overlay.py` | M4 | N10 | [ ] |
 | M4-05 | Biểu đồ | Cài `plot_training_curves()`, `plot_results_bar()`, `plot_per_organ()` trong `src/nucseg/viz/plots.py` | M4 | N12 | [ ] |
 | M4-06 | Chạy Bước 1 | Chạy `unet_ce_dice_boundary` seed 0 và 1; ghi `docs/experiment_log.md` | M4 | N13 | [ ] |
