@@ -86,7 +86,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 
 | STT | Công việc | Mô tả | Phụ trách | Hạn | Xong |
 |---|---|---|---|---|---|
-| M3-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M3 | N2 | [ ] |
+| M3-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M3 | N2 | [x] |
 | M3-01 | Mô hình U-Net++ | Cài `UNetPlusPlus` trong `src/nucseg/models/unetpp.py` (skip dày đặc, `deep_supervision`, trả một tensor). Test: `tests/test_models.py` | M3 | N5 | [x] |
 | M3-02 | Vị trí tile + trọng số | Cài `tile_starts()`, `blend_weights()` trong `src/nucseg/data/tiling.py`. Test: `tests/test_tiling.py` | M3 | N6 | [x] |
 | M3-03 | Ghép tile có trộn | Cài `sliding_window_predict()`; vượt qua kiểm thử "mô hình đồng nhất" | M3 | N7 | [x] |
