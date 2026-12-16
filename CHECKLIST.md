@@ -68,7 +68,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M2-05 | Issues + milestones | (TÙY CHỌN) Tạo Issue cho từng mã việc, milestone "Tuần 1" … "Tuần 4" | M2 | N2 | [ ] |
 | M2-06 | Mô hình U-Net | Cài `UNetEncoder`, `UNet` trong `src/nucseg/models/unet.py`; merge sớm vì M3, M4 dùng lại encoder. Test: `tests/test_models.py` | M2 | N3 | [x] |
 | M2-07 | Vòng lặp huấn luyện | Cài `train()` trong `src/nucseg/engine/trainer.py` (theo 7 bước trong docstring, có `--resume`, `summary.json`) | M2 | N6 | [ ] |
-| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [ ] |
+| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [x] |
 | M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [ ] |
 | M2-10 | Dice + IoU | Cài `dice_score()`, `iou_score()` trong `src/nucseg/metrics/pixel.py`. Test: `tests/test_metrics.py` | M2 | N8 | [x] |
 | M2-11 | U-Net đầu tiên | Chạy U-Net chính thức đầu tiên; đo thời gian, VRAM; điền `docs/compute_budget.md` | M2 | N9 | [ ] |
@@ -91,7 +91,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M3-02 | Vị trí tile + trọng số | Cài `tile_starts()`, `blend_weights()` trong `src/nucseg/data/tiling.py`. Test: `tests/test_tiling.py` | M3 | N6 | [x] |
 | M3-03 | Ghép tile có trộn | Cài `sliding_window_predict()`; vượt qua kiểm thử "mô hình đồng nhất" | M3 | N7 | [x] |
 | M3-04 | NuInsSeg làm bộ chính | (DỰ PHÒNG — chỉ khi M1 báo không tải được MoNuSeg) `convert_nuinsseg()` + `make_nuinsseg_split()` | M3 | N4 | [x] |
-| M3-05 | Tích hợp tiling | Cùng M2 đưa tiling vào `evaluator.py`; kiểm tra ảnh dự đoán 1000x1000 không có đường kẻ ở biên tile | M3 | N9 | [ ] |
+| M3-05 | Tích hợp tiling | Cùng M2 đưa tiling vào `evaluator.py`; kiểm tra ảnh dự đoán 1000x1000 không có đường kẻ ở biên tile | M3 | N9 | [x] |
 | M3-06 | Chạy Bước 1 | Chạy `unet_ce_dice` seed 0 và 1; ghi `docs/experiment_log.md` | M3 | N13 | [ ] |
 | M3-07 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh unetpp 0 1 2` | M3 | N19 | [ ] |
 | M3-08 | Pretrain NuInsSeg | (TÙY CHỌN — chỉ khi Bước 2 xong trước N18) tải + chuyển đổi NuInsSeg, pretrain → fine-tune; báo cáo tách riêng | M3 | N21 | [ ] |
