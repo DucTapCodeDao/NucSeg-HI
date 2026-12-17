@@ -39,10 +39,10 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M1-00 | Cài môi trường | Clone repo, `pip install -e ".[dev]"`, `pre-commit install`, chạy `pytest -rs` thấy danh sách TODO(M1) | M1 | N2 | [x] |
 | M1-01 | Tải MoNuSeg | Tải 30 ảnh train + 14 ảnh test (kèm XML) lên Google Drive nhóm. Không tải được trước N2 → báo nhóm ngay (Rủi ro 1) | M1 | N2 | [x] |
 | M1-02 | Ghi nguồn + md5 | Điền link và md5 từng file vào `DATASETS`, `CHECKSUMS` trong `src/nucseg/data/download.py` | M1 | N2 | [x] |
-| M1-03 | Đọc XML | Cài `parse_xml_polygons()` trong `src/nucseg/data/monuseg.py`; tạo file XML rút gọn 2–3 nhân trong `tests/fixtures/` để kiểm thử | M1 | N4 | [ ] |
-| M1-04 | Đa giác → mặt nạ | Cài `polygons_to_instance_mask()` (uint16, ghi rõ cách xử lý đa giác chồng nhau) | M1 | N4 | [ ] |
-| M1-05 | Chuyển đổi MoNuSeg | Cài `convert_monuseg()`, điền `ORGAN_BY_TCGA_PREFIX`, sinh `data/processed/monuseg/` + `meta.csv` | M1 | N4 | [ ] |
-| M1-06 | Nhãn 3 lớp | Cài `instance_to_sem3()` trong `src/nucseg/data/targets.py`; chốt `boundary_width`. Test: `tests/test_targets.py` | M1 | N4 | [ ] |
+| M1-03 | Đọc XML | Cài `parse_xml_polygons()` trong `src/nucseg/data/monuseg.py`; tạo file XML rút gọn 2–3 nhân trong `tests/fixtures/` để kiểm thử | M1 | N4 | [x] |
+| M1-04 | Đa giác → mặt nạ | Cài `polygons_to_instance_mask()` (uint16, ghi rõ cách xử lý đa giác chồng nhau) | M1 | N4 | [x] |
+| M1-05 | Chuyển đổi MoNuSeg | Cài `convert_monuseg()`, điền `ORGAN_BY_TCGA_PREFIX`, sinh `data/processed/monuseg/` + `meta.csv` | M1 | N4 | [x] |
+| M1-06 | Nhãn 3 lớp | Cài `instance_to_sem3()` trong `src/nucseg/data/targets.py`; chốt `boundary_width`. Test: `tests/test_targets.py` | M1 | N4 | [x] |
 | M1-07 | Chia split | Cài `make_monuseg_split()` (24 train / 6 val, phủ nhiều cơ quan, seed 42); commit `data/splits/monuseg_split.json`. Test: `tests/test_splits.py` | M1 | N4 | [x] |
 | M1-08 | PatchDataset | Cài `PatchDataset` trong `src/nucseg/data/dataset.py` (crop ngẫu nhiên 256, trả đúng dict chung) | M1 | N5 | [ ] |
 | M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [ ] |
