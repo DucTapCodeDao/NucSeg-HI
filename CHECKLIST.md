@@ -124,9 +124,9 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 
 | STT | Công việc | Mô tả | Phụ trách | Hạn | Xong |
 |---|---|---|---|---|---|
-| M5-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M5 | N2 | [ ] |
-| M5-01 | Cross-Entropy | Cài `CrossEntropyLoss.forward` trong `src/nucseg/losses/cross_entropy.py` (bỏ qua pixel `ignore`) | M5 | N4 | [ ] |
-| M5-02 | Dice loss | Cài `DiceLoss.forward` trong `src/nucseg/losses/dice.py`. Test: `tests/test_losses.py` | M5 | N4 | [ ] |
+| M5-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M5 | N2 | [x] |
+| M5-01 | Cross-Entropy | Cài `CrossEntropyLoss.forward` trong `src/nucseg/losses/cross_entropy.py` (bỏ qua pixel `ignore`) | M5 | N4 | [x] |
+| M5-02 | Dice loss | Cài `DiceLoss.forward` trong `src/nucseg/losses/dice.py`. Test: `tests/test_losses.py` | M5 | N4 | [x] |
 | M5-03 | Boundary loss | Cài `signed_distance_map()`, `BoundaryLoss.forward` trong `src/nucseg/losses/boundary.py` | M5 | N6 | [ ] |
 | M5-04 | Lịch trọng số | Cài `ComboLoss.current_weight` trong `src/nucseg/losses/combo.py` (tăng dần trọng số boundary) | M5 | N6 | [ ] |
 | M5-05 | Augmentation | Cài `hed_jitter()`, `build_augmentation()` trong `src/nucseg/data/augment.py`. Test: `tests/test_augment.py` | M5 | N6 | [ ] |
