@@ -127,8 +127,8 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M5-00 | Cài môi trường | Clone repo, cài đặt, `pre-commit install`, `pytest -rs` | M5 | N2 | [x] |
 | M5-01 | Cross-Entropy | Cài `CrossEntropyLoss.forward` trong `src/nucseg/losses/cross_entropy.py` (bỏ qua pixel `ignore`) | M5 | N4 | [x] |
 | M5-02 | Dice loss | Cài `DiceLoss.forward` trong `src/nucseg/losses/dice.py`. Test: `tests/test_losses.py` | M5 | N4 | [x] |
-| M5-03 | Boundary loss | Cài `signed_distance_map()`, `BoundaryLoss.forward` trong `src/nucseg/losses/boundary.py` | M5 | N6 | [ ] |
-| M5-04 | Lịch trọng số | Cài `ComboLoss.current_weight` trong `src/nucseg/losses/combo.py` (tăng dần trọng số boundary) | M5 | N6 | [ ] |
+| M5-03 | Boundary loss | Cài `signed_distance_map()`, `BoundaryLoss.forward` trong `src/nucseg/losses/boundary.py` | M5 | N6 | [x] |
+| M5-04 | Lịch trọng số | Cài `ComboLoss.current_weight` trong `src/nucseg/losses/combo.py` (tăng dần trọng số boundary) | M5 | N6 | [x] |
 | M5-05 | Augmentation | Cài `hed_jitter()`, `build_augmentation()` trong `src/nucseg/data/augment.py`. Test: `tests/test_augment.py` | M5 | N6 | [ ] |
 | M5-06 | Phân công Bước 1 | Ghi bảng ai chạy run nào vào `docs/compute_budget.md`, nhắc mọi người ghi nhật ký | M5 | N9 | [ ] |
 | M5-07 | Chạy Bước 1 | Chạy seed 2 của cả 4 cấu hình loss; theo dõi các run của người khác | M5 | N13 | [ ] |
