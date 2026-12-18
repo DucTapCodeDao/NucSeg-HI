@@ -110,7 +110,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M4-04 | Ảnh overlay | Cài `overlay_mask()`, `overlay_contours()`, `error_map()`, `side_by_side()` trong `src/nucseg/viz/overlay.py` | M4 | N10 | [x] |
 | M4-05 | Biểu đồ | Cài `plot_training_curves()`, `plot_results_bar()`, `plot_per_organ()` trong `src/nucseg/viz/plots.py` | M4 | N12 | [x] |
 | M4-06 | Chạy Bước 1 | Chạy `unet_ce_dice_boundary` seed 0 và 1; ghi `docs/experiment_log.md` | M4 | N13 | [ ] |
-| M4-07 | Watershed | Cài `probs_to_instances()` trong `src/nucseg/postprocess/watershed.py`; thử ngưỡng trên val. Test: `tests/test_watershed.py` | M4 | N14 | [ ] |
+| M4-07 | Watershed | Cài `probs_to_instances()` trong `src/nucseg/postprocess/watershed.py`; thử ngưỡng trên val. Test: `tests/test_watershed.py` | M4 | N14 | [x] |
 | M4-08 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh attention_unet 0 1 2` | M4 | N19 | [ ] |
 | M4-09 | AJI/PQ có/không watershed | Đánh giá mô hình tốt nhất bằng `best_watershed.yaml` (`scripts/evaluate.py --instance`); chốt ngưỡng vào `configs/base.yaml` | M4 | N20 | [ ] |
 | M4-10 | Đánh giá TNBC | (TÙY CHỌN) Tải TNBC, cài `convert_tnbc()`, tạo `data/splits/tnbc_split.json`, chạy `best_eval_tnbc.yaml` | M4 | N21 | [ ] |
