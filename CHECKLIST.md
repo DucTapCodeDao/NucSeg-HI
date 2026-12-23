@@ -67,9 +67,9 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M2-04 | Google Drive nhóm | Tạo thư mục `NucSeg-HI` trên Drive, chia quyền Editor cho cả nhóm | M2 | N1 | [x] |
 | M2-05 | Issues + milestones | (TÙY CHỌN) Tạo Issue cho từng mã việc, milestone "Tuần 1" … "Tuần 4" | M2 | N2 | [ ] |
 | M2-06 | Mô hình U-Net | Cài `UNetEncoder`, `UNet` trong `src/nucseg/models/unet.py`; merge sớm vì M3, M4 dùng lại encoder. Test: `tests/test_models.py` | M2 | N3 | [x] |
-| M2-07 | Vòng lặp huấn luyện | Cài `train()` trong `src/nucseg/engine/trainer.py` (theo 7 bước trong docstring, có `--resume`, `summary.json`) | M2 | N6 | [ ] |
-| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [ ] |
-| M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [ ] |
+| M2-07 | Vòng lặp huấn luyện | Cài `train()` trong `src/nucseg/engine/trainer.py` (theo 7 bước trong docstring, có `--resume`, `summary.json`) | M2 | N6 | [x] |
+| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [x] |
+| M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [x] |
 | M2-10 | Dice + IoU | Cài `dice_score()`, `iou_score()` trong `src/nucseg/metrics/pixel.py`. Test: `tests/test_metrics.py` | M2 | N8 | [x] |
 | M2-11 | U-Net đầu tiên | Chạy U-Net chính thức đầu tiên; đo thời gian, VRAM; điền `docs/compute_budget.md` | M2 | N9 | [ ] |
 | M2-12 | Chốt số bước huấn luyện | PR sửa `train.max_steps`, `data.batch_size` trong `configs/base.yaml` (mỗi run ≤ ~45–60 phút); cả nhóm duyệt | M2 | N9 | [ ] |
