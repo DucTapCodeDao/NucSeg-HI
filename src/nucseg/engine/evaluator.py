@@ -1,8 +1,7 @@
 """Full-image evaluation (validation during training, final test, TNBC).
 
 OWNER: M2 (metrics loop); uses M3's tiling and M4's watershed / AJI / PQ.
-STATUS: implemented (pixel metrics + per-image table). Instance metrics need M4's
-PR; tiling falls back to padding the whole image until M3's tiling is merged.
+STATUS: implemented (tiled inference, pixel and instance metrics, per-image table).
 """
 
 from __future__ import annotations
@@ -14,7 +13,10 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from nucseg.metrics.pixel import dice_score, iou_score
+from nucseg.data.tiling import sliding_window_predict
+from nucseg.metrics import aggregated_jaccard_index, dice_score, iou_score, panoptic_quality
+from nucseg.postprocess.watershed import binary_connected_components, probs_to_instances
+from nucseg.utils.io import write_instance_mask, write_label_u8
 
 _PAD_MULTIPLE = 32  # the encoder halves H and W (depth-1) times
 
@@ -54,65 +56,69 @@ def predict_full_image(model, image, cfg):
     nucseg.data.tiling.sliding_window_predict with cfg.inference.{tile_size, overlap, blend}.
     Optional test-time augmentation (flips) controlled by cfg.inference.tta.
 
-    Until M3's tiling is implemented the whole image is padded to a multiple of 32
-    and fed to the model in one pass.
+    Modules run in evaluation mode on their own device. A plain callable runs
+    on the device of the input image.
     """
-    from nucseg.data.tiling import sliding_window_predict
-    from nucseg.utils.notimpl import NotImplementedYet
-
     inf = cfg.inference
-    device = next(model.parameters()).device
     tta = bool(inf.get("tta", False))
+
+    def predict_fn(batch: torch.Tensor) -> torch.Tensor:
+        return _tta_forward(model, batch, tta)
+
+    def predict_tiles(image: torch.Tensor) -> torch.Tensor:
+        return sliding_window_predict(
+            predict_fn, image, tile=inf.tile_size, overlap=inf.overlap, blend=inf.blend
+        )
+
+    if not isinstance(model, torch.nn.Module):
+        return predict_tiles(image)
+
+    reference = next(model.parameters(), None)
+    if reference is None:
+        reference = next(model.buffers(), None)
+    if reference is not None:
+        image = image.to(reference.device)
     was_training = model.training
     model.eval()
     try:
-        with torch.no_grad():
-            image = image.to(device)
-
-            def predict_fn(batch: torch.Tensor) -> torch.Tensor:
-                return _tta_forward(model, batch, tta)
-
-            try:
-                probs = sliding_window_predict(
-                    predict_fn,
-                    image,
-                    tile=inf.tile_size,
-                    overlap=inf.overlap,
-                    blend=inf.blend,
-                )
-            except NotImplementedYet:
-                probs = predict_fn(image.unsqueeze(0))[0]
+        return predict_tiles(image)
     finally:
         model.train(was_training)
-    return probs
 
 
-def _load_organs(dataset) -> dict[str, str]:
+def _load_organs(dataset, cfg) -> dict[str, str]:
     """id -> organ from processed/<dataset>/meta.csv (empty dict if unavailable)."""
-    root, name = getattr(dataset, "root", None), getattr(dataset, "dataset", None)
+    root = getattr(dataset, "root", getattr(getattr(cfg, "paths", None), "data_root", None))
+    name = getattr(dataset, "dataset", getattr(getattr(cfg, "data", None), "dataset", None))
     if root is None or name is None:
         return {}
     path = Path(root) / "processed" / name / "meta.csv"
-    if not path.exists():
+    if not path.is_file():
         return {}
-    with open(path, newline="", encoding="utf-8") as f:
-        return {row["id"]: row.get("organ", "unknown") for row in csv.DictReader(f)}
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        return {row["id"]: row.get("organ", "") for row in csv.DictReader(stream)}
 
 
-def _instances(probs: np.ndarray, cfg) -> np.ndarray:
+def _instances(probs: np.ndarray, ignore: np.ndarray, cfg) -> np.ndarray:
     """(3, H, W) probabilities -> instance map using cfg.postprocess.method."""
-    from nucseg.postprocess.watershed import binary_connected_components, probs_to_instances
-
+    # Ignored pixels cannot serve as bridges between instances.
+    probs = probs.copy()
+    probs[:, ignore] = 0
     pp = cfg.postprocess
     if pp.method == "watershed":
-        return probs_to_instances(
+        instances = probs_to_instances(
             probs,
             fg_threshold=pp.fg_threshold,
             marker_threshold=pp.marker_threshold,
             min_marker_size=pp.min_marker_size,
             min_size=pp.min_size,
         )
-    return binary_connected_components(probs, fg_threshold=pp.fg_threshold, min_size=pp.min_size)
+        # Watershed fills instance holes, including those created by the ignore mask.
+        instances[ignore] = 0
+        return instances
+    if pp.method == "cc":
+        return binary_connected_components(probs, fg_threshold=pp.fg_threshold, min_size=pp.min_size)
+    raise ValueError(f"Unknown postprocess method: {pp.method}")
 
 
 def evaluate(model, dataset, cfg, save_dir=None, instance: bool = False) -> dict:
@@ -127,10 +133,7 @@ def evaluate(model, dataset, cfg, save_dir=None, instance: bool = False) -> dict
 
     Dice / IoU are computed per image and then averaged (macro average).
     """
-    if instance:
-        from nucseg.metrics.instance import aggregated_jaccard_index, panoptic_quality
-
-    organs = _load_organs(dataset)
+    organs = _load_organs(dataset, cfg)
     if save_dir is not None:
         save_dir = Path(save_dir)
         save_dir.mkdir(parents=True, exist_ok=True)
@@ -139,21 +142,21 @@ def evaluate(model, dataset, cfg, save_dir=None, instance: bool = False) -> dict
     for i in range(len(dataset)):
         item = dataset[i]
         image_id = str(item["id"])
-        probs = predict_full_image(model, item["image"], cfg).float().cpu()
-        pred = probs.argmax(0).numpy() > 0
-        gt = item["mask"].numpy() > 0
-        ignore = item["ignore"].numpy()
+        probs = predict_full_image(model, item["image"], cfg).float().cpu().numpy()
+        labels = probs.argmax(axis=0)
+        pred = labels > 0
+        gt = item["mask"].cpu().numpy() > 0
+        ignore = item["ignore"].cpu().numpy().astype(bool, copy=False)
 
         rec = {
             "id": image_id,
-            "organ": organs.get(image_id, "unknown"),
+            "organ": item.get("organ") or organs.get(image_id) or "unknown",
             "dice": dice_score(pred, gt, ignore),
             "iou": iou_score(pred, gt, ignore),
         }
-        probs_np = probs.numpy()
         if instance:
-            pred_inst = _instances(probs_np, cfg)
-            gt_inst = item["inst"].numpy()
+            pred_inst = _instances(probs, ignore, cfg)
+            gt_inst = np.where(ignore, 0, item["inst"].cpu().numpy())
             pq = panoptic_quality(pred_inst, gt_inst)
             rec.update(
                 aji=aggregated_jaccard_index(pred_inst, gt_inst),
@@ -163,9 +166,14 @@ def evaluate(model, dataset, cfg, save_dir=None, instance: bool = False) -> dict
             )
             if save_dir is not None:
                 np.save(save_dir / f"{image_id}_inst.npy", pred_inst.astype(np.int32))
+                write_instance_mask(save_dir / f"{image_id}_inst.png", pred_inst)
         if save_dir is not None:
-            np.save(save_dir / f"{image_id}_probs.npy", probs_np.astype(np.float16))
+            np.save(save_dir / f"{image_id}_probs.npy", probs.astype(np.float16))
+            write_label_u8(save_dir / f"{image_id}_sem3.png", labels)
         per_image.append(rec)
+
+    if not per_image:
+        raise ValueError("Cannot evaluate an empty dataset")
 
     result: dict = {}
     for key in ("dice", "iou", "aji", "pq", "dq", "sq"):
