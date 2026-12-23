@@ -43,11 +43,11 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M1-04 | Đa giác → mặt nạ | Cài `polygons_to_instance_mask()` (uint16, ghi rõ cách xử lý đa giác chồng nhau) | M1 | N4 | [x] |
 | M1-05 | Chuyển đổi MoNuSeg | Cài `convert_monuseg()`, điền `ORGAN_BY_TCGA_PREFIX`, sinh `data/processed/monuseg/` + `meta.csv` | M1 | N4 | [x] |
 | M1-06 | Nhãn 3 lớp | Cài `instance_to_sem3()` trong `src/nucseg/data/targets.py`; chốt `boundary_width`. Test: `tests/test_targets.py` | M1 | N4 | [x] |
-| M1-07 | Chia split | Cài `make_monuseg_split()` (24 train / 6 val, phủ nhiều cơ quan, seed 42); commit `data/splits/monuseg_split.json`. Test: `tests/test_splits.py` | M1 | N4 | [ ] |
-| M1-08 | PatchDataset | Cài `PatchDataset` trong `src/nucseg/data/dataset.py` (crop ngẫu nhiên 256, trả đúng dict chung) | M1 | N5 | [ ] |
-| M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [ ] |
-| M1-10 | Kiểm tra batch | Chạy `scripts/sanity_check_batch.py`, xác nhận ảnh và mặt nạ khớp; đưa hình vào PR | M1 | N7 | [ ] |
-| M1-11 | Mô hình FCN | Cài `FCN` trong `src/nucseg/models/fcn.py` (FCN-8s, skip bằng phép cộng, encoder giống U-Net). Test: `tests/test_models.py` | M1 | N10 | [ ] |
+| M1-07 | Chia split | Cài `make_monuseg_split()` (24 train / 6 val, phủ nhiều cơ quan, seed 42); commit `data/splits/monuseg_split.json`. Test: `tests/test_splits.py` | M1 | N4 | [x] |
+| M1-08 | PatchDataset | Cài `PatchDataset` trong `src/nucseg/data/dataset.py` (crop ngẫu nhiên 256, trả đúng dict chung) | M1 | N5 | [x] |
+| M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [x] |
+| M1-10 | Kiểm tra batch | Chạy `scripts/sanity_check_batch.py`, xác nhận ảnh và mặt nạ khớp; đưa hình vào PR | M1 | N7 | [x] |
+| M1-11 | Mô hình FCN | Cài `FCN` trong `src/nucseg/models/fcn.py` (FCN-8s, skip bằng phép cộng, encoder giống U-Net). Test: `tests/test_models.py` | M1 | N10 | [x] |
 | M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [x] |
 | M1-13 | Báo cáo kiểm tra dữ liệu | Điền `docs/data_qc_report.md` (sản phẩm #2) và bảng cơ quan trong `docs/data_card.md` | M1 | N11 | [x] |
 | M1-14 | Chạy Bước 1 | Chạy `unet_ce` seed 0 và 1; ghi `docs/experiment_log.md` | M1 | N13 | [ ] |
@@ -110,7 +110,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M4-04 | Ảnh overlay | Cài `overlay_mask()`, `overlay_contours()`, `error_map()`, `side_by_side()` trong `src/nucseg/viz/overlay.py` | M4 | N10 | [x] |
 | M4-05 | Biểu đồ | Cài `plot_training_curves()`, `plot_results_bar()`, `plot_per_organ()` trong `src/nucseg/viz/plots.py` | M4 | N12 | [x] |
 | M4-06 | Chạy Bước 1 | Chạy `unet_ce_dice_boundary` seed 0 và 1; ghi `docs/experiment_log.md` | M4 | N13 | [ ] |
-| M4-07 | Watershed | Cài `probs_to_instances()` trong `src/nucseg/postprocess/watershed.py`; thử ngưỡng trên val. Test: `tests/test_watershed.py` | M4 | N14 | [ ] |
+| M4-07 | Watershed | Cài `probs_to_instances()` trong `src/nucseg/postprocess/watershed.py`; thử ngưỡng trên val. Test: `tests/test_watershed.py` | M4 | N14 | [x] |
 | M4-08 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh attention_unet 0 1 2` | M4 | N19 | [ ] |
 | M4-09 | AJI/PQ có/không watershed | Đánh giá mô hình tốt nhất bằng `best_watershed.yaml` (`scripts/evaluate.py --instance`); chốt ngưỡng vào `configs/base.yaml` | M4 | N20 | [ ] |
 | M4-10 | Đánh giá TNBC | (TÙY CHỌN) Tải TNBC, cài `convert_tnbc()`, tạo `data/splits/tnbc_split.json`, chạy `best_eval_tnbc.yaml` | M4 | N21 | [ ] |
