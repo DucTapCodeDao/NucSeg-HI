@@ -130,7 +130,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M5-03 | Boundary loss | Cài `signed_distance_map()`, `BoundaryLoss.forward` trong `src/nucseg/losses/boundary.py` | M5 | N6 | [x] |
 | M5-04 | Lịch trọng số | Cài `ComboLoss.current_weight` trong `src/nucseg/losses/combo.py` (tăng dần trọng số boundary) | M5 | N6 | [x] |
 | M5-05 | Augmentation | Cài `hed_jitter()`, `build_augmentation()` trong `src/nucseg/data/augment.py`. Test: `tests/test_augment.py` | M5 | N6 | [x] |
-| M5-06 | Phân công Bước 1 | Ghi bảng ai chạy run nào vào `docs/compute_budget.md`, nhắc mọi người ghi nhật ký | M5 | N9 | [ ] |
+| M5-06 | Phân công Bước 1 | Ghi bảng ai chạy run nào vào `docs/compute_budget.md`, nhắc mọi người ghi nhật ký | M5 | N9 | [x] |
 | M5-07 | Chạy Bước 1 | Chạy seed 2 của cả 4 cấu hình loss; theo dõi các run của người khác | M5 | N13 | [ ] |
 | M5-08 | Chọn hàm mất mát | Theo `docs/experiment_protocol.md` mục 3; sửa `configs/loss/BEST.yaml`, ghi quyết định, báo cả nhóm | M5 | N14 | [ ] |
 | M5-09 | Macenko | (TÙY CHỌN) Cài `MacenkoNormalizer` trong `src/nucseg/data/stain.py`; chạy `best_macenko.yaml` | M5 | N21 | [ ] |
