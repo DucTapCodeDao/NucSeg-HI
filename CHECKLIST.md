@@ -48,8 +48,8 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M1-09 | FullImageDataset | Cài `FullImageDataset` (ảnh nguyên, có thêm khóa `inst`) | M1 | N5 | [x] |
 | M1-10 | Kiểm tra batch | Chạy `scripts/sanity_check_batch.py`, xác nhận ảnh và mặt nạ khớp; đưa hình vào PR | M1 | N7 | [x] |
 | M1-11 | Mô hình FCN | Cài `FCN` trong `src/nucseg/models/fcn.py` (FCN-8s, skip bằng phép cộng, encoder giống U-Net). Test: `tests/test_models.py` | M1 | N10 | [x] |
-| M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [ ] |
-| M1-13 | Báo cáo kiểm tra dữ liệu | Điền `docs/data_qc_report.md` (sản phẩm #2) và bảng cơ quan trong `docs/data_card.md` | M1 | N11 | [ ] |
+| M1-12 | Thống kê dữ liệu | Cài `image_stats()`, `dataset_report()` trong `src/nucseg/data/qc.py`; chạy `scripts/data_qc_report.py` | M1 | N11 | [x] |
+| M1-13 | Báo cáo kiểm tra dữ liệu | Điền `docs/data_qc_report.md` (sản phẩm #2) và bảng cơ quan trong `docs/data_card.md` | M1 | N11 | [x] |
 | M1-14 | Chạy Bước 1 | Chạy `unet_ce` seed 0 và 1; ghi `docs/experiment_log.md` | M1 | N13 | [ ] |
 | M1-15 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh fcn 0 1 2`; ghi `docs/experiment_log.md` | M1 | N19 | [ ] |
 | M1-16 | Nháp báo cáo | Viết `report/sections/03_data.md` và phần FCN trong `02_related_work.md`, `04_method_models.md` | M1 | N21 | [ ] |
@@ -67,9 +67,9 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M2-04 | Google Drive nhóm | Tạo thư mục `NucSeg-HI` trên Drive, chia quyền Editor cho cả nhóm | M2 | N1 | [x] |
 | M2-05 | Issues + milestones | (TÙY CHỌN) Tạo Issue cho từng mã việc, milestone "Tuần 1" … "Tuần 4" | M2 | N2 | [ ] |
 | M2-06 | Mô hình U-Net | Cài `UNetEncoder`, `UNet` trong `src/nucseg/models/unet.py`; merge sớm vì M3, M4 dùng lại encoder. Test: `tests/test_models.py` | M2 | N3 | [x] |
-| M2-07 | Vòng lặp huấn luyện | Cài `train()` trong `src/nucseg/engine/trainer.py` (theo 7 bước trong docstring, có `--resume`, `summary.json`) | M2 | N6 | [ ] |
-| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [ ] |
-| M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [ ] |
+| M2-07 | Vòng lặp huấn luyện | Cài `train()` trong `src/nucseg/engine/trainer.py` (theo 7 bước trong docstring, có `--resume`, `summary.json`) | M2 | N6 | [x] |
+| M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [x] |
+| M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [x] |
 | M2-10 | Dice + IoU | Cài `dice_score()`, `iou_score()` trong `src/nucseg/metrics/pixel.py`. Test: `tests/test_metrics.py` | M2 | N8 | [x] |
 | M2-11 | U-Net đầu tiên | Chạy U-Net chính thức đầu tiên; đo thời gian, VRAM; điền `docs/compute_budget.md` | M2 | N9 | [ ] |
 | M2-12 | Chốt số bước huấn luyện | PR sửa `train.max_steps`, `data.batch_size` trong `configs/base.yaml` (mỗi run ≤ ~45–60 phút); cả nhóm duyệt | M2 | N9 | [ ] |
@@ -91,7 +91,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M3-02 | Vị trí tile + trọng số | Cài `tile_starts()`, `blend_weights()` trong `src/nucseg/data/tiling.py`. Test: `tests/test_tiling.py` | M3 | N6 | [x] |
 | M3-03 | Ghép tile có trộn | Cài `sliding_window_predict()`; vượt qua kiểm thử "mô hình đồng nhất" | M3 | N7 | [x] |
 | M3-04 | NuInsSeg làm bộ chính | (DỰ PHÒNG — chỉ khi M1 báo không tải được MoNuSeg) `convert_nuinsseg()` + `make_nuinsseg_split()` | M3 | N4 | [x] |
-| M3-05 | Tích hợp tiling | Cùng M2 đưa tiling vào `evaluator.py`; kiểm tra ảnh dự đoán 1000x1000 không có đường kẻ ở biên tile | M3 | N9 | [ ] |
+| M3-05 | Tích hợp tiling | Cùng M2 đưa tiling vào `evaluator.py`; kiểm tra ảnh dự đoán 1000x1000 không có đường kẻ ở biên tile | M3 | N9 | [x] |
 | M3-06 | Chạy Bước 1 | Chạy `unet_ce_dice` seed 0 và 1; ghi `docs/experiment_log.md` | M3 | N13 | [ ] |
 | M3-07 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh unetpp 0 1 2` | M3 | N19 | [ ] |
 | M3-08 | Pretrain NuInsSeg | (TÙY CHỌN — chỉ khi Bước 2 xong trước N18) tải + chuyển đổi NuInsSeg, pretrain → fine-tune; báo cáo tách riêng | M3 | N21 | [ ] |
