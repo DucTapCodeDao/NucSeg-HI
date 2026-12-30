@@ -1,6 +1,5 @@
 # Ngân sách GPU (Rủi ro 5)
 
-> TODO(M2, tuần 3): đo sau lần chạy U-Net đầu tiên.
 
 | Mô hình | Batch | VRAM (GB) | s / 100 bước | Phút / run (max_steps) |
 |---|---|---|---|---|
