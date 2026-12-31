@@ -92,7 +92,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M3-03 | Ghép tile có trộn | Cài `sliding_window_predict()`; vượt qua kiểm thử "mô hình đồng nhất" | M3 | N7 | [x] |
 | M3-04 | NuInsSeg làm bộ chính | (DỰ PHÒNG — chỉ khi M1 báo không tải được MoNuSeg) `convert_nuinsseg()` + `make_nuinsseg_split()` | M3 | N4 | [x] |
 | M3-05 | Tích hợp tiling | Cùng M2 đưa tiling vào `evaluator.py`; kiểm tra ảnh dự đoán 1000x1000 không có đường kẻ ở biên tile | M3 | N9 | [x] |
-| M3-06 | Chạy Bước 1 | Chạy `unet_ce_dice` seed 0 và 1; ghi `docs/experiment_log.md` | M3 | N13 | [ ] |
+| M3-06 | Chạy Bước 1 | Chạy `unet_ce_dice` seed 0 và 1; ghi `docs/experiment_log.md` | M3 | N13 | [x] |
 | M3-07 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh unetpp 0 1 2` | M3 | N19 | [ ] |
 | M3-08 | Pretrain NuInsSeg | (TÙY CHỌN — chỉ khi Bước 2 xong trước N18) tải + chuyển đổi NuInsSeg, pretrain → fine-tune; báo cáo tách riêng | M3 | N21 | [ ] |
 | M3-09 | Nháp báo cáo | Phần U-Net++ (`02`, `04`) và phần ghép tile (`06`) | M3 | N21 | [ ] |
