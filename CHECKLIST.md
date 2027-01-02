@@ -96,7 +96,7 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M3-07 | Chạy Bước 2 | `bash scripts/run_step2_arch.sh unetpp 0 1 2` | M3 | N19 | [ ] |
 | M3-08 | Pretrain NuInsSeg | (TÙY CHỌN — chỉ khi Bước 2 xong trước N18) tải + chuyển đổi NuInsSeg, pretrain → fine-tune; báo cáo tách riêng | M3 | N21 | [ ] |
 | M3-09 | Nháp báo cáo | Phần U-Net++ (`02`, `04`) và phần ghép tile (`06`) | M3 | N21 | [ ] |
-| M3-10 | Phân tích theo kích thước nhân | So sánh lỗi trên nhân nhỏ / lớn giữa các mô hình | M3 | N24 | [ ] |
+| M3-10 | Phân tích theo kích thước nhân | So sánh lỗi trên nhân nhỏ / lớn giữa các mô hình | M3 | N24 | [x] |
 | M3-11 | Slide | Slide phần U-Net++ và ghép tile | M3 | N26 | [ ] |
 
 ## M4 — Attention U-Net + AJI/PQ + Watershed + Hình ảnh
