@@ -71,8 +71,8 @@ Ký hiệu trong cột Mô tả: **(TÙY CHỌN)** chỉ làm nếu còn thời 
 | M2-08 | Đánh giá ảnh nguyên | Cài `predict_full_image()`, `evaluate()` trong `src/nucseg/engine/evaluator.py` (trả `per_image` có `organ`) | M2 | N6 | [x] |
 | M2-09 | Chạy thử end-to-end | `python scripts/train.py --config configs/experiments/debug_tiny.yaml --seeds 0` chạy trọn trên dữ liệu thật (cùng M1) | M2, M1 | N7 | [x] |
 | M2-10 | Dice + IoU | Cài `dice_score()`, `iou_score()` trong `src/nucseg/metrics/pixel.py`. Test: `tests/test_metrics.py` | M2 | N8 | [x] |
-| M2-11 | U-Net đầu tiên | Chạy U-Net chính thức đầu tiên; đo thời gian, VRAM; điền `docs/compute_budget.md` | M2 | N9 | [ ] |
-| M2-12 | Chốt số bước huấn luyện | PR sửa `train.max_steps`, `data.batch_size` trong `configs/base.yaml` (mỗi run ≤ ~45–60 phút); cả nhóm duyệt | M2 | N9 | [ ] |
+| M2-11 | U-Net đầu tiên | Chạy U-Net chính thức đầu tiên; đo thời gian, VRAM; điền `docs/compute_budget.md` | M2 | N9 | [x] |
+| M2-12 | Chốt số bước huấn luyện | PR sửa `train.max_steps`, `data.batch_size` trong `configs/base.yaml` (mỗi run ≤ ~45–60 phút); cả nhóm duyệt | M2 | N9 | [x] |
 | M2-13 | Điểm quyết định N10 | Dice val U-Net ≥ ~0,70? Nếu không: kiểm tra dữ liệu cùng M1, rồi cân nhắc `smp_unet_resnet34` cho cả 4 mô hình | M2 | N10 | [ ] |
 | M2-14 | Chạy Bước 1 | Chạy `unet_dice` seed 0 và 1; ghi `docs/experiment_log.md` | M2 | N13 | [ ] |
 | M2-15 | Chạy Bước 2 | U-Net với `BEST.yaml` (tái dùng run Bước 1 nếu cùng loss) | M2 | N19 | [ ] |

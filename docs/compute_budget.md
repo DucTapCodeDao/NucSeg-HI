@@ -1,15 +1,14 @@
 # Ngân sách GPU (Rủi ro 5)
 
-> TODO(M2, tuần 3): đo sau lần chạy U-Net đầu tiên.
 
 | Mô hình | Batch | VRAM (GB) | s / 100 bước | Phút / run (max_steps) |
 |---|---|---|---|---|
-| U-Net | | | | |
+| U-Net | 8 | ~2,6 | 12,6 | 42 (20000 bước) |
 | FCN | | | | |
 | U-Net++ | | | | |
 | Attention U-Net | | | | |
 
-Tổng bắt buộc: 21 run x ~? phút = ? giờ GPU.
+Tổng bắt buộc: 21 run x ~42 phút ≈ 14,7 giờ GPU (ước tính theo U-Net; run có boundary loss thêm khoảng 7–10 phút).
 
 ## Phân bổ Bước 1 — 4 hàm mất mát x 3 seed = 12 run, U-Net (M5 điều phối, hạn N13)
 
