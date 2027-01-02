@@ -25,8 +25,8 @@ Mỗi người dùng tài khoản Colab riêng; Kaggle dự phòng. Config nằm
 
 1. Trainer và evaluator đã merge vào `main` (M2-07, M2-08); `debug_tiny.yaml` chạy trọn trên dữ liệu thật (M2-09).
 2. `train.max_steps` và `data.batch_size` đã chốt trong `configs/base.yaml` (M2-12).
-3. Trọng số boundary (`end` trong `configs/loss/ce_dice_boundary.yaml`) đã được xem lại sau `debug_tiny` (M5).
-4. Cả nhóm chạy cùng một commit của `main`; M5 thông báo commit đó khi đủ điều kiện 1–3.
+3. Trọng số boundary (`end` trong `configs/loss/ce_dice_boundary.yaml`) đã được xem lại (M5): chạy thử ngày 01/01/2027, giữ `end = 1.0`.
+4. Cả nhóm chạy cùng một commit của `main`; M5 thông báo commit đó khi đủ điều kiện 1–3: **`054a008`**.
 
 **Lệnh chạy** (ví dụ M1):
 
@@ -40,9 +40,9 @@ python scripts/train.py --config configs/experiments/step1_loss/unet_ce.yaml --s
 **Sau mỗi run:** ghi ngay một dòng vào `docs/experiment_log.md` (đủ commit, Dice val, thời gian).
 Run lỗi hoặc NaN cũng ghi, và báo M5 trước khi chạy lại. Không sửa config riêng cho một run.
 
-**Lưu ý thời gian cho M2 khi chốt `max_steps`:** boundary loss tính bản đồ khoảng cách trên CPU, thêm
-khoảng 20–30 ms mỗi batch 8 crop (đo trên máy cá nhân, chưa đo trên Colab). Với 20.000 bước, riêng phần này
-là khoảng 7–10 phút mỗi run `unet_ce_dice_boundary`.
+**Thời gian của boundary loss:** bản đồ khoảng cách tính trên CPU. Đo trên Colab T4 với 3000 bước: CE+Dice 6,33 phút,
+CE+Dice+Boundary khoảng 7,5 phút, tức thêm khoảng 24 ms mỗi bước. Suy ra 20.000 bước: khoảng 50 phút mỗi run
+`unet_ce_dice_boundary`, so với 42 phút của CE+Dice.
 
 ## Phân bổ Bước 2 và mở rộng
 
