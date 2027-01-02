@@ -55,7 +55,11 @@ một mình, và trọng số tăng tuyến tính theo tiến độ huấn luy�
 
 $$\lambda(t) = \lambda_0 + (\lambda_1 - \lambda_0)\,t, \qquad \lambda_0 = 0{,}01,\; \lambda_1 = 1{,}0$$
 
-<!-- TODO(M5): cập nhật lambda_1 nếu đổi sau khi chạy debug_tiny trên dữ liệu thật. -->
+$\lambda_1$ được chọn bằng một lần chạy thử riêng (3.000 bước, một seed không thuộc thí nghiệm chính) với
+$\lambda_1 \in \{1{,}0;\ 0{,}1;\ 0{,}01\}$. Quy tắc đặt trước khi xem kết quả: lấy giá trị lớn nhất mà Dice validation cuối không thấp
+hơn đỉnh của chính lần chạy đó và không thấp hơn CE + Dice quá 0,02. Dice validation cuối lần lượt là 0,8364; 0,8374; 0,8373, so
+với 0,8369 của CE + Dice, nên $\lambda_1 = 1{,}0$ được giữ. Chênh lệch giữa các mức rất nhỏ và chỉ đo trên một seed, nên kết quả này
+chỉ cho thấy $\lambda_1 = 1{,}0$ không làm giảm Dice, không chứng minh đây là giá trị tốt nhất.
 
 ## 5.2. Tăng cường dữ liệu
 
